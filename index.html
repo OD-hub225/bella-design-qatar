@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<!--
+  © 2026 CLICK Digital Agency. All rights reserved.
+  Concept website: design, code and the text written by CLICK may not be copied, modified or reused
+  without written permission from CLICK. Business names, logos, photos and prices belong to their owners.
+-->
+<html lang="ar" dir="rtl" data-default-lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="copyright" content="© 2026 CLICK Digital Agency. All rights reserved.">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title data-i18n="meta.title">بيلا للعبايات والنقابات | الدحيل، قطر</title>
+  <meta name="description" content="تسوّقي عباءات بيلا وشيلها وخماراتها ونقاباتها بأسعارها، واختاري التوصيل داخل قطر أو الشحن الدولي أو الاستلام من بوتيك الدحيل." data-i18n-attr="content:meta.description">
+  <!-- Concept preview: kept out of Google until the client approves. At launch: "index, follow" and remove the concept notice. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#EFEAEC">
+  <link rel="canonical" href="https://od-hub225.github.io/bella-design-qatar/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="بيلا للعبايات والنقابات | الدحيل، قطر" data-i18n-attr="content:meta.title">
+  <meta property="og:description" content="تسوّقي عباءات بيلا وشيلها وخماراتها ونقاباتها بأسعارها، واختاري التوصيل داخل قطر أو الشحن الدولي أو الاستلام من بوتيك الدحيل." data-i18n-attr="content:meta.description">
+  <meta property="og:image" content="https://od-hub225.github.io/bella-design-qatar/assets/img/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Instrument+Sans:wght@400;600;700&family=Markazi+Text:wght@500;600&family=Noto+Sans+Arabic:wght@400;500;700&display=swap">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","url":"https://od-hub225.github.io/bella-design-qatar/","image":"https://od-hub225.github.io/bella-design-qatar/assets/img/og.jpg","@type":"ClothingStore","name":"Bella women's designs","alternateName":"بيلا للعبايات والنقابات","telephone":"+97466617337","address":{"@type":"PostalAddress","addressLocality":"Duhail, Doha","addressCountry":"QA"},"sameAs":["https://www.instagram.com/bella_design.s/"]}
+  </script>
+  <script>document.documentElement.classList.add('js');</script>
+  <style>
+    /* ---------- BASE (keep) ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }   /* without this, display rules beat the hidden attribute (the concept notice's dismiss silently failed) */
+    html { -webkit-text-size-adjust: 100%; scroll-padding-top: 88px; }
+    body { margin: 0; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+    img, svg, video { display: block; max-width: 100%; height: auto; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    a { color: inherit; }
+    h1, h2, h3 { text-wrap: balance; }
+    p, li { text-wrap: pretty; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    [tabindex="-1"]:focus { outline: none; }
+    .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+    /* Arabic needs room: taller lines, no tracking, no fake italics, no uppercase tricks. */
+    :lang(ar) { letter-spacing: 0 !important; font-style: normal; }
+    :lang(ar) body { line-height: 1.75; }
+    :lang(ar) h1, :lang(ar) h2, :lang(ar) h3 { line-height: 1.3; }
+
+    /* Use logical properties everywhere (margin-inline-start, padding-inline, inset-inline-end, text-align: start)
+       so the layout mirrors itself in RTL. Flip arrows that point "forward": */
+    [dir="rtl"] .icon-forward { transform: scaleX(-1); }
+
+    /* Motion: use these curves, never ease-in or "transition: all". Put hover movement inside
+       @media (hover: hover) and (pointer: fine). Durations: references/design-skills.md. */
+    :root { --ease-out: cubic-bezier(.23,1,.32,1); --ease-in-out: cubic-bezier(.77,0,.175,1); --ease-drawer: cubic-bezier(.32,.72,0,1); }
+    /* Press feedback. A design rule that sets its own transition on a button must include "scale 160ms var(--ease-out)". */
+    @media (prefers-reduced-motion: no-preference) {
+      button, .btn, [data-book] { transition: scale 160ms var(--ease-out); }
+      button:not(:disabled):active, .btn:active, [data-book]:active { scale: .97; }
+    }
+
+    /* Safe reveal: content is visible unless JS is running AND the user allows motion.
+       Never put .reveal on anything in the first screen (hero headline, hero CTA, header). */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .reveal:not(.is-in) { opacity: 0; transform: translateY(18px); }
+      .reveal { transition: opacity .7s ease, transform .7s var(--ease-out); }
+    }
+
+    /* Concept notice (keep, restyle to match the site; it must stay readable and must not cover the phone bar) */
+    .concept-note { position: fixed; z-index: 60; inset-block-end: 16px; inset-inline-start: 16px; display: flex; align-items: center; gap: 10px;
+      max-width: calc(100vw - 110px); padding: 8px 10px 8px 14px; border-radius: 999px; font: 500 12px/1.4 system-ui, sans-serif;
+      background: rgba(20,20,20,.86); color: #fff; backdrop-filter: blur(6px); }
+    .concept-note a { color: inherit; text-underline-offset: 2px; }
+    .concept-note button { border: 0; background: transparent; color: inherit; width: 28px; height: 28px; border-radius: 50%; cursor: pointer; }
+    /* Booking: treatment, clinic, day and time, details; finished on the site */
+    .bk { position: fixed; inset: 0; z-index: 90; display: grid; align-items: end; }
+    .bk-scrim { position: absolute; inset: 0; background: var(--scrim); }
+    .bk-panel { position: relative; width: 100%; max-height: 92vh; max-height: 92dvh; display: flex; flex-direction: column; background: var(--paper); border-radius: var(--r-lg) var(--r-lg) 0 0; box-shadow: 0 -12px 40px rgba(0,0,0,.2); }
+    @media (min-width: 760px) { .bk { place-items: center; } .bk-panel { width: min(640px, 92vw); max-height: 88vh; border-radius: var(--r-lg); } }
+    .bk-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 6px; }
+    .bk-head h2 { font-size: 30px; line-height: 1.15; }
+    html[lang="ar"] .bk-head h2 { font-size: 23px; line-height: 1.5; }
+    .bk-x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: transparent; display: grid; place-items: center; cursor: pointer; flex: none; }
+    .bk-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 4px 20px 10px; }
+    .bk-step { width: 100%; min-height: 44px; padding: 8px 0 0; border: 0; border-block-start: 3px solid var(--line); background: transparent; color: var(--muted); font-size: 13px; line-height: 1.3; text-align: start; cursor: pointer; }
+    .bk-step.is-done { border-color: var(--soft); color: var(--ink); }
+    .bk-step[aria-current="step"] { border-color: var(--act); color: var(--ink); font-weight: 600; }
+    .bk-step:disabled { cursor: default; }
+    .bk-body { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 8px 20px 20px; display: grid; gap: 20px; align-content: start; }
+    .bk fieldset { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 12px; }
+    .bk-q { font-size: 19px; font-weight: 600; line-height: 1.4; }
+    .bk-q:focus { outline: none; }
+    .bk-gh { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .bk-group { display: grid; gap: 8px; }
+    .opts { display: flex; flex-wrap: wrap; gap: 8px; }
+    .opt { position: relative; display: inline-flex; }
+    .opt input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+    .opt > span { display: inline-flex; align-items: center; gap: .3em; min-height: 44px; padding: 8px 16px; border-radius: var(--r-pill); border: 1px solid var(--line); background: var(--card); font-size: 15px; line-height: 1.3; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+    .opt input:hover + span { border-color: var(--act); }
+    .opt input:checked + span { background: var(--act); border-color: var(--act); color: var(--on-act); }
+    .opt input:focus-visible + span { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .opt input[type="checkbox"]:checked + span::before { content: "✓"; font-weight: 700; }
+    .bk-chosen { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; margin: 0 0 10px; font-size: 15px; line-height: 1.4; }
+    .bk-add { min-height: 44px; padding: 0; border: 0; background: none; color: var(--act); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .opts.col { display: grid; gap: 10px; }
+    .opt-card { display: block; }
+    .opt-card > span { display: grid; gap: 2px; width: 100%; padding: 14px 18px; border-radius: var(--r-sm); }
+    .opt-card small { font-size: 14px; opacity: .85; }
+    .days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    @media (min-width: 520px) { .days { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+    .day { display: block; }
+    .day > span { display: flex; flex-direction: column; justify-content: center; align-items: center; width: 100%; min-height: 72px; padding: 6px 2px; border-radius: var(--r-sm); text-align: center; line-height: 1.25; }
+    .day b { font-size: 21px; font-weight: 600; font-variant-numeric: tabular-nums; }
+    .day small { font-size: 12.5px; }
+    .bk-field { display: grid; gap: 8px; }
+    .bk-field label:not(.bk-q) { font-size: 15px; font-weight: 600; }
+    .bk-field input, .bk-field textarea { width: 100%; min-height: 50px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); font-size: 16px; line-height: 1.5; }
+    .bk-field textarea { resize: vertical; min-height: 84px; }
+    .bk-field input:focus, .bk-field textarea:focus { outline: 2px solid var(--act); outline-offset: 1px; border-color: var(--act); }
+    .bk-sum { display: grid; gap: 6px; }
+    .bk-sum dl { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding-inline: 16px; }
+    .bk-sum dl > div { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: center; padding-block: 8px; border-block-end: 1px solid var(--line); }
+    .bk-sum dl > div:last-child { border-block-end: 0; }
+    .bk-sum dt { font-size: 13.5px; color: var(--muted); }
+    .bk-sum dd { margin: 0; font-weight: 600; line-height: 1.45; grid-column: 1; }
+    .bk-edit { grid-column: 2; grid-row: 1 / span 2; min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: var(--act); font-size: 14.5px; font-weight: 600; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+    .bk-done { display: grid; gap: 10px; padding-block: 12px; }
+    .bk-err { margin: 0; padding-inline: 20px; color: var(--error); font-size: 15px; font-weight: 500; }
+    .bk-err:empty { display: none; }
+    .bk-foot { display: flex; gap: 10px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--line); }
+    .bk-foot .btn { flex: 1; }
+    .bk-foot [data-bk-back], .bk-foot [data-bk-done] { flex: 0 1 auto; }
+    ::selection { background: var(--act); color: var(--on-act); } .price, .day b, .opt { font-variant-numeric: tabular-nums; } .txt, .bk-chosen > span, .answer { min-width: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .opt > span { transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, scale 160ms var(--ease-out); } .opt:active > span { scale: .97; }
+      .bk-panel { transition: translate 380ms var(--ease-drawer); } .bk-scrim, .menu { transition: opacity 240ms var(--ease-out); } .answer > * { transition: opacity 220ms var(--ease-out), translate 220ms var(--ease-out); }
+      @starting-style { .bk-panel { translate: 0 60px; } .bk-scrim, .menu { opacity: 0; } .answer > * { opacity: 0; translate: 0 8px; } }
+    }
+    .bk-head h2 { font-size: 26px; } html[lang="ar"] .bk-head h2 { font-size: 21px; }
+    .cal { display: grid; gap: 8px; } .cal-top { display: flex; align-items: center; justify-content: space-between; } .cal-top button:disabled { opacity: .35; cursor: default; }
+    .cal-wk, .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; } .cal-wk small { font-size: 12px; color: var(--muted); }
+    .cell { display: block; } .cell > span { width: 100%; justify-content: center; padding: 0; border-radius: var(--r-sm); } .cell b { font-weight: 500; } .cell input:disabled { cursor: default; } .cell input:disabled + span { border-color: transparent !important; background: none; color: var(--muted); opacity: .5; }
+    .bk-ref { font-weight: 700; } .bk-acts { display: flex; flex-wrap: wrap; gap: 4px 22px; } .bk-line { display: block; } .bk-line small { font-weight: 400; color: var(--muted); font-size: 14px; } .bk-total { margin-block-start: 6px; } .bk-card { display: grid; gap: 6px; } .bk-card + .bk-card { margin-block-start: 18px; } .bk-demo { padding: 12px 16px; border-radius: var(--r-sm); background: var(--tint); } .opt small { font-size: 14px; } [aria-invalid] { border-color: var(--error) !important; }
+    .hint { color: var(--muted); font-size: 15px; line-height: 1.7; } #bk-phone { direction: ltr; } html[dir="rtl"] #bk-phone { text-align: right; }
+    h1, h2, h3, p, ol, ul, dl, blockquote, figure { margin: 0; padding: 0; } ol, ul { list-style: none; }
+    /* ---------- DESIGN: Bella's own studio, pale mauve walls and black crepe. A sheer sheila is drawn off the photo, and every piece hangs on a rail ---------- */
+    :root { --paper: #EFEAEC; --card: #F9F6F7; --ink: #1C1620; --muted: #645A67; --line: #D5CAD1; --act: #2A1B30; --act-d: #49304F; --on-act: #F9F6F7; --soft: #A594A1; --tint: #E3DADF; --error: #A0261B; --note: #1C1620; --lk: #6B2F5E;
+      --scrim: rgba(28,22,32,.55); --r-sm: 2px; --r-lg: 4px; --r-pill: 2px; --gut: 20px; --gap: 96px; --disp: 'Bellefair', serif; --text: 'Instrument Sans', sans-serif; --text-en: 'Instrument Sans', sans-serif; --disp-ar: 'Markazi Text', serif; --text-ar: 'Noto Sans Arabic', sans-serif; }
+    html[lang="ar"] { --disp: var(--disp-ar); --text: var(--text-ar); } html[lang="ar"] [lang="en"] { font-family: var(--text-en); }
+    body { font-family: var(--text); font-size: 17px; line-height: 1.65; color: var(--ink); background: var(--paper); } html[lang="ar"] body { font-size: 16.5px; line-height: 1.85; }
+    h1, h2, h3 { font-family: var(--disp); font-weight: var(--dw, 400); }
+    .bk-head h2, html[lang="ar"] .bk-head h2 { font-size: 24px; }
+    .wrap { width: min(1200px, 100% - 2 * var(--gut)); margin-inline: auto; } .sec { padding-block-start: var(--gap); }
+    .lead { color: var(--muted); max-width: 58ch; margin-block-start: 6px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 28px; border-radius: var(--r-pill); border: 1px solid transparent; font-weight: 700; font-size: 16px; line-height: 1.35; text-decoration: none; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, scale 160ms var(--ease-out); }
+    .btn-primary { background: var(--act); color: var(--on-act); } .btn-ghost { background: transparent; border-color: var(--soft); color: inherit; }
+    .link { min-height: 44px; display: inline-flex; align-items: center; padding: 0; border: 0; background: none; color: var(--lk, var(--act)); font-weight: 700; text-underline-offset: 6px; text-decoration: underline; text-decoration-thickness: 1px; cursor: pointer; }
+    @media (hover: hover) and (pointer: fine) { .btn-primary:hover { background: var(--act-d); } .btn-ghost:hover { border-color: currentColor; } .link:hover { text-decoration-thickness: 2px; } }
+    .site-header { position: sticky; top: 0; z-index: 40; background: var(--paper); }
+    .bar { display: flex; align-items: center; gap: 14px; min-height: 68px; }
+    .logo { text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; white-space: nowrap; }
+    .bar nav { display: none; gap: 30px; margin-inline-start: 30px; } .bar nav a, .lang { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; font-size: 15.5px; font-weight: 600; }
+    .tools { display: flex; align-items: center; gap: 10px; margin-inline-start: auto; } .tools .btn { display: none; min-height: 44px; padding: 6px 22px; font-size: 15px; } .tools .link { font-size: 15px; }
+    .lang { border: 0; background: none; padding: 0 6px; min-width: 44px; justify-content: center; cursor: pointer; }
+    .burger { width: 46px; height: 46px; border-radius: var(--r-sm); border: 1px solid var(--soft); background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
+    .menu { position: fixed; inset: 0; z-index: 80; background: var(--paper); padding: 11px var(--gut) 32px; display: flex; flex-direction: column; gap: 4px; }
+    .menu-top { display: flex; justify-content: space-between; align-items: center; margin-block-end: 28px; } .menu > a { font-family: var(--disp); font-weight: var(--dw, 400); font-size: 28px; min-height: 64px; display: flex; align-items: center; text-decoration: none; } .menu > .btn { margin-block-start: 22px; } .menu > .link { font-size: 17px; }
+    .cta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 26px; margin-block-start: 22px; }
+    .ask { display: grid; gap: 22px; } .rows a, .rows p { display: grid; gap: 0 20px; padding-block: 14px; border-block-end: 1px solid var(--line); text-decoration: none; } .rows span { color: var(--muted); font-size: 14.5px; } .rows b { font-weight: 700; } .rows a b { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+    .foot { margin-block-start: var(--gap); padding-block: 26px 150px; border-block-start: 1px solid var(--line); } .foot .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; justify-content: space-between; } .foot a { min-height: 44px; display: inline-flex; align-items: center; } .foot small { color: var(--muted); font-size: 14px; }
+    .phonebar { position: fixed; z-index: 50; inset-inline: 0; inset-block-end: 0; padding: 12px var(--gut) calc(12px + env(safe-area-inset-bottom)); background: var(--paper); border-block-start: 1px solid var(--line); transform: translateY(110%); visibility: hidden; transition: transform 300ms var(--ease-drawer), visibility 300ms; }
+    .phonebar.on { transform: none; visibility: visible; } .phonebar .btn { width: 100%; }
+    .bk { color: var(--ink); } .bk-field input, .bk-field textarea { color: var(--ink); }
+    .concept-note { font-family: var(--text); max-width: calc(100vw - 32px); background: var(--note, #1d1a17); backdrop-filter: none; border-radius: var(--r-sm); } .bar-on .concept-note { inset-block-end: 90px; } .concept-note button { width: 32px; height: 32px; }
+    @media (min-width: 900px) { .bar { min-height: 84px; } .bar nav { display: flex; } .tools .btn { display: inline-flex; } .burger, .phonebar { display: none; } .ask { grid-template-columns: 1fr 1.2fr; gap: 80px; } .rows a, .rows p { grid-template-columns: 170px 1fr; } .foot { padding-block-end: 90px; } }
+
+    #main { overflow-x: clip; }
+
+    @media (max-width: 899px) { .concept-note, .bar-on .concept-note { position: static; max-width: none; border-radius: 0; justify-content: center; padding: 2px var(--gut); gap: 8px 14px; } }
+    h1 { font-size: clamp(2.5rem, 4.4vw + 1rem, 5rem); line-height: 1.04; } html[lang="ar"] h1 { font-weight: 600; font-size: clamp(3rem, 5vw + 1.2rem, 5.6rem); line-height: 1.26; } h2 { font-size: clamp(1.9rem, 1.8vw + 1.2rem, 3rem); line-height: 1.15; } html[lang="ar"] :is(h2, h3) { font-weight: 600; line-height: 1.3; } html[lang="ar"] h2 { font-size: clamp(2.2rem, 2vw + 1.4rem, 3.4rem); }
+    .logo { font: 400 32px/1 'Bellefair', serif !important; letter-spacing: .14em !important; } .bag { min-height: 46px; padding: 6px 14px; border: 1px solid var(--soft); border-radius: var(--r-sm); background: none; cursor: pointer; font-weight: 700; font-size: 15px; white-space: nowrap; }
+    .hero { padding-block-start: 4px; } .hero .wrap { display: grid; gap: 22px; } .hero-copy > p { color: var(--muted); max-width: 40ch; margin-block-start: 12px; font-size: 18px; }
+    .stage { position: relative; margin-inline: calc(var(--gut) * -1); overflow: hidden; background: #cfc6c9; touch-action: pan-y; } .stage img { width: 100%; aspect-ratio: 4 / 4.7; object-fit: cover; object-position: 50% 12%; } .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .good { position: relative; padding-block-start: 26px; } .good::before { content: ""; position: absolute; inset: 7px -7px auto; height: 2px; background: var(--soft); } .good .hang { display: block; transform-origin: 50% -19px; position: relative; } .good .hang > svg { position: absolute; inset-inline: 0; margin-inline: auto; inset-block-start: -25px; width: 44px; height: 26px; color: #7d6c79; z-index: 1; } .good .n { font-size: 21px; line-height: 1.25; } html[lang="ar"] .good .n { font-size: 23px; font-weight: 600; } .good img { aspect-ratio: 3 / 4; object-position: 50% 0; }
+    .um { display: grid; gap: 30px; } .um-draw { background: var(--card); padding: 18px 0 0; } .um-draw svg { width: min(100%, 420px); margin-inline: auto; overflow: visible; } .um li button { width: 100%; min-height: 62px; display: grid; grid-template-columns: 1fr auto; gap: 0 16px; align-items: center; text-align: start; padding: 12px 0; border: 0; border-block-end: 1px solid var(--line); background: none; cursor: pointer; } .um li b { font-size: 18px; } .um li small { grid-column: 1; color: var(--muted); font-size: 15px; line-height: 1.6; } .um li svg { grid-row: 1 / 3; grid-column: 2; width: 16px; height: 34px; overflow: visible; } .um li .pull { transition: transform 420ms var(--ease-out); } .um li [aria-pressed="true"] .pull { transform: translateY(20px); } .um li [aria-pressed="true"] b { color: var(--lk); }
+    .um-buy { display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; margin-block-start: 22px; } .um-buy .p { font-weight: 700; font-size: 20px; }
+    .ab { fill: #241a2a; } .ab-l { fill: none; stroke: #5b4a62; stroke-width: 1.5; } .ab-hot { cursor: pointer; } .ab-hot .teeth { stroke: #C9A5BE; stroke-width: 3; stroke-dasharray: 2 3; fill: none; } .ab-hot .gap { fill: #6B2F5E; transform-box: fill-box; transform-origin: 50% 0; transform: scaleX(0); transition: transform 520ms var(--ease-out); } .ab-hot .tab { fill: #F0D7E6; transition: transform 520ms var(--ease-out); } .ab-hot.on .gap { transform: none; } .ab-hot.on .tab { transform: var(--to); } .ab-hot .halo { fill: none; stroke: #C9A5BE; stroke-width: 1.5; opacity: .8; } .collar { transition: transform 520ms var(--ease-out); transform: translateY(16px); } .on .collar { transform: none; }
+    .four { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 12px; margin-block-start: 24px; } .four article { display: grid; gap: 8px; align-content: start; } .four .im { overflow: hidden; background: #e8e3e6; } .four img { width: 100%; aspect-ratio: 6 / 5; object-fit: cover; } .four h3 { font-size: 22px; } .four .btn { min-height: 46px; padding: 6px 10px; font-size: 15px; } .four p { font-weight: 600; font-size: 15px; }
+    .shop-im { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; margin-block-start: 22px; }
+    .fld { display: grid; gap: 6px; font-size: 15px; font-weight: 600; } .fld select { min-height: 50px; border: 1px solid var(--soft); border-radius: var(--r-sm); background: var(--card); padding: 8px 12px; font-size: 16px; font-weight: 400; } #view .pv img { object-position: 50% 0; height: 50dvh; } .pv .link { justify-self: start; }
+    @media (prefers-reduced-motion: no-preference) { .um-draw .halo { animation: halo 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; } @keyframes halo { from { transform: scale(.7); opacity: .9; } to { transform: scale(1.5); opacity: 0; } } }
+    .tools-row { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; justify-content: space-between; margin-block: 18px 22px; } .tabs { display: flex; flex-wrap: wrap; gap: 8px; } .chip { min-height: 46px; padding: 8px 16px; border: 1px solid var(--soft); border-radius: var(--r-sm); background: none; cursor: pointer; font-size: 15px; font-weight: 600; transition: background-color 150ms ease, border-color 150ms ease; } .chip[aria-pressed="true"] { background: var(--act); border-color: var(--act); color: var(--on-act); }
+    .sort { display: flex; align-items: center; gap: 10px; font-size: 15px; color: var(--muted); } .sort select { min-height: 46px; font: inherit; font-size: 16px; color: var(--ink); background: var(--paper); border: 1px solid var(--soft); border-radius: var(--r-sm); padding: 6px 12px; }
+    .goods { display: grid; grid-template-columns: 1fr 1fr; gap: 30px 12px; } .good { display: flex; flex-direction: column; min-width: 0; } .good .see { padding: 0; border: 0; background: none; cursor: pointer; text-align: start; display: block; width: 100%; } .good .im { display: block; overflow: hidden; background: var(--card); } .good img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: scale 500ms var(--ease-out); } .good .n { display: block; font: 400 20px/1.35 var(--disp); padding-block-start: 10px; } .good small { display: block; color: var(--muted); font-size: 14px; line-height: 1.5; } .good .p { font-weight: 600; font-size: 15px; margin-block: 4px 10px; line-height: 1.5; } .good .btn { margin-block-start: auto; width: 100%; min-height: 46px; padding: 6px 10px; font-size: 15px; }
+    .more { display: flex; justify-content: center; margin-block-start: 28px; } .hint { color: var(--muted); font-size: 14.5px; }
+    @media (hover: hover) and (pointer: fine) { .see:hover img { scale: 1.035; } .place:hover { color: var(--ink); } .chip:hover, .bag:hover { border-color: var(--act); } .btn-ghost:hover { border-color: var(--act); } }
+    dialog { color: var(--ink); background: var(--card); border: 0; padding: 0; margin: 0; max-width: none; max-height: none; } dialog::backdrop { background: var(--scrim); } body:has(dialog[open]) { overflow: hidden; }
+    .x { width: 46px; height: 46px; display: grid; place-items: center; border: 0; background: var(--card); border-radius: var(--r-sm); cursor: pointer; color: inherit; }
+    #view { position: fixed; inset: auto 0 0; width: 100%; max-height: 92dvh; overflow-y: auto; } #view .x { position: absolute; z-index: 2; inset-block-start: 10px; inset-inline-end: 10px; } .pv img { width: 100%; height: 44dvh; object-fit: cover; object-position: 50% 62%; } .pv-t { padding: 20px var(--gut) 28px; display: grid; gap: 12px; } .pv-t h2 { font-size: 30px; } .pv-t .p { font-size: 20px; font-weight: 700; } .pv dl { margin: 0; display: grid; } .pv dl div { display: flex; justify-content: space-between; gap: 20px; padding-block: 8px; border-block-end: 1px solid var(--line); font-size: 15px; } .pv dt { color: var(--muted); } .pv dd { margin: 0; text-align: end; }
+    .qty { display: inline-flex; align-items: center; border: 1px solid var(--soft); border-radius: var(--r-sm); } .qty button { width: 46px; height: 46px; border: 0; background: none; cursor: pointer; font-size: 20px; } .qty b { min-width: 26px; text-align: center; font-weight: 700; } .pv-add { display: flex; gap: 12px; } .pv-add .btn { flex: 1; }
+    #bag { position: fixed; inset-block: 0; inset-inline: auto 0; width: min(440px, 100%); height: 100dvh; } #bag[open] { display: flex; flex-direction: column; } .bag-h { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; border-block-end: 1px solid var(--line); } .bag-h h2 { font-size: 26px; } .bag-l { flex: 1; overflow-y: auto; padding-inline: 20px; } .bag-l li { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding-block: 16px; border-block-end: 1px solid var(--line); } .bag-l img { width: 76px; height: 95px; object-fit: cover; } .bag-l h3 { font-size: 19px; line-height: 1.35; } .bag-l p { font-size: 14.5px; color: var(--muted); } .bag-l .r { display: flex; justify-content: space-between; align-items: center; margin-block-start: 8px; } .bag-f { padding: 14px 20px calc(18px + env(safe-area-inset-bottom)); border-block-start: 1px solid var(--line); display: grid; gap: 10px; } .bag-f .t { display: flex; justify-content: space-between; font-weight: 700; font-size: 18px; } .none { padding-block: 40px; display: grid; gap: 16px; justify-items: start; }
+    @media (prefers-reduced-motion: no-preference) { #bag[open] { animation: slide 320ms var(--ease-drawer); } #view[open] { animation: rise 320ms var(--ease-drawer); } @keyframes slide { from { opacity: 0; transform: translateX(calc(var(--dir, 1) * 40px)); } } html[dir="rtl"] { --dir: -1; } @keyframes rise { from { opacity: 0; transform: translateY(30px); } } }
+    @media (min-width: 900px) {
+      .goods { grid-template-columns: repeat(4, 1fr); gap: 44px 20px; } #view { inset: 0; margin: auto; width: min(940px, calc(100% - 80px)); height: fit-content; } .pv { display: grid; grid-template-columns: 1fr 1.05fr; } .pv img { height: 100%; min-height: 540px; } .pv-t { padding: 56px 40px 40px; align-content: center; }
+    }
+@media (min-width: 700px) { .four { grid-template-columns: repeat(4, 1fr); gap: 20px; } }
+    @media (min-width: 900px) { :root { --gut: 40px; --gap: 132px; } .hero { padding-block-start: 0; } .hero .wrap { grid-template-columns: 1fr 1.02fr; gap: 56px; align-items: center; } .hero-copy > p { font-size: 20px; margin-block-start: 20px; } .stage { margin: 0; } .stage img { aspect-ratio: auto; height: min(740px, 80vh); } .goods { gap: 40px 22px; } .good::before { inset-inline: -11px; } .um { grid-template-columns: 1fr 1.05fr; gap: 72px; align-items: center; } #view .pv img { height: 100%; } }
+
+    .tools-row { margin-block-end: 26px; } #umlist { margin-block-start: 14px; }
+
+    .fld input { min-height: 50px; border: 1px solid var(--soft); border-radius: var(--r-sm); background: var(--card); padding: 8px 12px; font-size: 16px; font-weight: 400; } .hint.bad { color: var(--error); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="concept-note" data-concept-banner role="note"><span data-i18n="concept.note">نموذج تجريبي للمراجعة · ليس الموقع الرسمي</span><a href="https://od-hub225.github.io/click/" target="_blank" rel="noopener" data-i18n="concept.by">تصميم CLICK</a><button type="button" data-concept-dismiss data-i18n-attr="aria-label:concept.dismiss" aria-label="إخفاء">✕</button></div>
+  <a class="visually-hidden" href="#main" data-i18n="a11y.skip">الانتقال إلى المحتوى</a>
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="logo" href="#main" lang="en">BELLA</a>
+      <nav data-i18n-attr="aria-label:a11y.nav" aria-label="أقسام الصفحة"><a href="#shop" data-i18n="nav.shop"></a><a href="#umrah" data-i18n="nav.umrah"></a><a href="#visit" data-i18n="nav.visit"></a></nav>
+      <div class="tools">
+        <button type="button" class="link" data-mybk hidden data-i18n="mine.open"></button>
+        <button type="button" class="lang" data-lang-toggle>English</button>
+        <button type="button" class="bag" data-bag></button>
+        <button type="button" class="burger" data-menu-open aria-controls="menu" aria-expanded="false" data-i18n-attr="aria-label:a11y.menu" aria-label="القائمة"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <div class="menu" id="menu" role="dialog" aria-modal="true" data-i18n-attr="aria-label:a11y.menu" aria-label="القائمة" hidden>
+    <div class="menu-top"><a class="logo" href="#main" lang="en">BELLA</a><button type="button" class="burger" data-menu-close data-i18n-attr="aria-label:bk.close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <a href="#shop" data-i18n="nav.shop"></a><a href="#umrah" data-i18n="nav.umrah"></a><a href="#visit" data-i18n="nav.visit"></a>
+    <button type="button" class="btn btn-primary" data-bag></button>
+  </div>
+  <main id="main">
+<section class="hero"><div class="wrap">
+      <div class="hero-copy"><h1 data-i18n="hero.h"></h1><p data-i18n="hero.p"></p><div class="cta"><a class="btn btn-primary" href="#shop" data-i18n="hero.go"></a><a class="link" href="#umrah" data-i18n="nav.umrah"></a></div></div>
+      <figure class="stage" id="stage"><img src="assets/img/hero.jpg" width="900" height="1120" fetchpriority="high" alt="" data-i18n-attr="alt:hero.alt"></figure>
+    </div></section>
+    <section class="sec" id="shop"><div class="wrap">
+      <h2 data-i18n="shop.h"></h2><p class="lead" data-i18n="shop.p"></p>
+      <div class="tools-row"><div class="tabs" id="tabs" role="group" data-i18n-attr="aria-label:shop.filter" aria-label="التصنيف"></div><label class="sort"><span data-i18n="shop.sort"></span><select id="sort"></select></label></div>
+      <div class="goods" id="goods"></div>
+      <div class="more"><button type="button" class="btn btn-ghost" id="more"></button></div>
+    </div></section>
+    <section class="sec" id="umrah"><div class="wrap um">
+      <div class="um-draw" id="umdraw"></div>
+      <div class="um-t"><h2 data-i18n="um.h"></h2><p class="lead" data-i18n="um.p"></p><ul id="umlist"></ul><div class="um-buy"><p class="p" id="umprice"></p><button type="button" class="btn btn-primary" data-see="umrah" data-i18n="um.go"></button></div></div>
+    </div></section>
+    <section class="sec" id="sheila"><div class="wrap">
+      <h2 data-i18n="sh.h"></h2><p class="lead" data-i18n="sh.p"></p><div class="four" id="four"></div>
+    </div></section>
+    <section class="sec" id="visit"><div class="wrap ask">
+      <div><h2 data-i18n="find.h"></h2><p class="lead" data-i18n="find.p"></p></div>
+      <div class="rows">
+        <p><span data-i18n="find.h1"></span><b data-i18n="find.h1v"></b></p><p><span data-i18n="find.h2"></span><b data-i18n="find.h2v"></b></p>
+        <a href="https://maps.app.goo.gl/VBG8tLuwkf3Jnswa6" target="_blank" rel="noopener"><span data-i18n="find.at"></span><b data-i18n="find.map"></b></a>
+        <a href="tel:+97466617337"><span data-i18n="find.tel"></span><b><bdi dir="ltr">6661 7337</bdi></b></a>
+        <a href="https://wa.me/97466617337" data-wa="wa.msg" target="_blank" rel="noopener"><span data-i18n="find.wa"></span><b><bdi dir="ltr">6661 7337</bdi></b></a>
+        <p><span data-i18n="find.ex"></span><b data-i18n="find.exv"></b></p>
+      </div>
+    </div></section>
+    <dialog id="view" data-i18n-attr="aria-label:view.t" aria-label="القطعة"></dialog>
+    <dialog id="bag" data-i18n-attr="aria-label:bag.t" aria-label="الحقيبة"></dialog>
+  </main>
+  <footer class="foot"><div class="wrap"><a href="https://www.instagram.com/bella_design.s/" target="_blank" rel="noopener" lang="en">Instagram</a><small>© <span data-year></span> <span lang="en">CLICK Digital Agency</span> · <span data-i18n="foot.rights"></span></small></div></footer>
+  <div class="phonebar" data-phonebar><button type="button" class="btn btn-primary" data-bag id="barbtn"></button></div>
+
+
+  <div class="bk" id="booking" data-booking hidden>
+    <div class="bk-scrim" data-bk-close></div>
+    <div class="bk-panel" role="dialog" aria-modal="true" aria-labelledby="bk-title">
+      <div class="bk-head"><h2 id="bk-title" data-i18n="bk.title"></h2><button type="button" class="bk-x" data-bk-close data-i18n-attr="aria-label:bk.close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+      <ol class="bk-steps" data-i18n-attr="aria-label:bk.steps" aria-label="الخطوات"></ol>
+      <div class="bk-body"></div>
+      <p class="bk-err" id="bk-err" role="alert"></p>
+      <div class="bk-foot">
+        <button type="button" class="btn btn-ghost" data-bk-back data-i18n="bk.back"></button>
+        <button type="button" class="btn btn-primary" data-bk-next data-i18n="bk.next"></button>
+        <button type="button" class="btn btn-primary" data-bk-final data-i18n="bk.send" hidden></button>
+        <button type="button" class="btn btn-primary" data-bk-close data-bk-done data-i18n="bk.finish" hidden></button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const LG = () => (document.documentElement.lang === 'en' ? 'en' : 'ar');
+    const T = (k) => I18N[LG()][k];
+    const both = (ar, en) => (LG() === 'ar' ? ar : en);
+    /* Arabic counted nouns: 1, 2, 3 to 10 (plural), 11 to 99 (accusative singular), whole hundreds (genitive singular) */
+    const count = (n, one, two, few, many, hundred) => { const r = n % 100; return n === 1 ? one : n === 2 ? two : n.toLocaleString('en-US') + ' ' + (r === 0 ? hundred : r <= 2 ? hundred : r <= 10 ? few : many); };
+    /* Words shared by every page state; each site adds its own below */
+    const WORDS = {
+      ar: { 'a11y.skip': 'الانتقال إلى المحتوى', 'a11y.nav': 'أقسام الصفحة', 'a11y.menu': 'القائمة', 'concept.note': 'نموذج تجريبي للمراجعة · ليس الموقع الرسمي', 'concept.by': 'تصميم CLICK', 'concept.dismiss': 'إخفاء', 'foot.rights': 'جميع الحقوق محفوظة',
+        'bk.today': 'اليوم', 'bk.tomorrow': 'غدًا', 'bk.prevM': 'الشهر السابق', 'bk.nextM': 'الشهر التالي', 'bk.qname': 'الاسم', 'bk.edit': 'تعديل', 'bk.next': 'التالي', 'bk.back': 'السابق', 'bk.close': 'إغلاق', 'bk.finish': 'تم', 'bk.cal': 'إضافة إلى التقويم' },
+      en: { 'a11y.skip': 'Skip to content', 'a11y.nav': 'Page sections', 'a11y.menu': 'Menu', 'concept.note': 'Concept preview · not the official site', 'concept.by': 'Designed by CLICK', 'concept.dismiss': 'Dismiss', 'foot.rights': 'All rights reserved',
+        'bk.today': 'Today', 'bk.tomorrow': 'Tomorrow', 'bk.prevM': 'Previous month', 'bk.nextM': 'Next month', 'bk.qname': 'Name', 'bk.edit': 'Change', 'bk.next': 'Next', 'bk.back': 'Back', 'bk.close': 'Close', 'bk.finish': 'Done', 'bk.cal': 'Add to calendar' }
+    };
+    const WHATSAPP = '97466617337';
+    const I18N = {
+      ar: Object.assign({}, WORDS.ar, {
+        'meta.title': 'بيلا للعبايات والنقابات | الدحيل، قطر', 'meta.description': 'تسوّقي عباءات بيلا وشيلها وخماراتها ونقاباتها بأسعارها، واختاري التوصيل داخل قطر أو الشحن الدولي أو الاستلام من بوتيك الدحيل.',
+        'nav.shop': 'المتجر', 'nav.umrah': 'عباءة العمرة', 'nav.visit': 'البوتيك', 'mine.open': 'طلباتي',
+        'hero.h': 'عباءات ونقابات من الدحيل', 'hero.p': 'قطع جاهزة وأخرى تُفصَّل لكِ، مع توصيل إلى جميع مناطق قطر وشحن دولي.', 'hero.go': 'تسوّقي القطع', 'hero.alt': 'عباءة سوداء من بيلا بقصّات متموّجة',
+        'shop.h': 'المتجر', 'shop.p': 'الأسعار بالريال القطري كما نشرها البوتيك على إنستغرام.', 'shop.filter': 'التصنيف', 'shop.sort': 'الترتيب', 'sort.0': 'المقترح', 'sort.1': 'السعر: من الأقل', 'sort.2': 'السعر: من الأعلى',
+        'f.all': 'الكل', 'f.e': 'مطرزة ومشغولة', 'f.t': 'بقصّات عملية', 'f.p': 'بسيطة بلا تطريز', 'f.v': 'شيل وخمارات', 'f.n': 'نقابات وألثمة', 'add': 'أضيفي إلى الحقيبة', 'see': 'اختاري المقاس',
+        'view.t': 'القطعة', 'view.code': 'رقم الموديل', 'view.type': 'النوع', 'view.set': 'العدد في المجموعة', 'view.len': 'طول العباءة', 'len.0': 'أحتاج إلى المساعدة في القياس', 'view.col': 'اللون', 'col.0': 'كما في الصورة', 'col.1': 'لون آخر', 'col.q': 'ما اللون الذي تريدينه؟', 'col.hint': 'يؤكد البوتيك توفر اللون.', 'col.err': 'اكتبي اللون الذي تريدينه.', 'view.pick': 'الاختيار', 'view.ig': 'القطعة على إنستغرام', 'less': 'تقليل الكمية', 'plus': 'زيادة الكمية',
+        'bag.t': 'الحقيبة', 'bag.none': 'حقيبتكِ فارغة.', 'bag.go': 'تصفّحي المتجر', 'bag.total': 'المجموع', 'bag.out': 'إتمام الطلب', 'bag.rm': 'حذف', 'bag.ship': 'لا يشمل المجموع أجرة التوصيل أو الشحن، ويؤكدها البوتيك.',
+        'um.h': 'عباءة العمرة', 'um.p': 'من أكثر قطع بيلا طلبًا، وتأتي معها شيلة سادة. المسي السحّابات لتري كيف تعمل.', 'um.go': 'اطلبي عباءة العمرة', 'um.chest': 'سحّاب على الصدر', 'um.chest2': 'يسهّل اللبس، وتبقى العباءة مغلقة من الأمام.', 'um.neck': 'ياقة ساترة للرقبة', 'um.neck2': 'ترتفع لتغطي الرقبة تحت الشيلة.', 'um.arm': 'سحّاب على الكم', 'um.arm2': 'ترفعين الكم للوضوء، ثم تغلقينه.', 'um.pock': 'جيبان بسحّاب', 'um.pock2': 'لحفظ الهاتف والأوراق المهمة.', 'um.draw': 'رسم لعباءة العمرة بسحّابات تُفتح باللمس',
+        'sh.h': 'الشيلة المخيطة بأربعة تصاميم', 'sh.p': 'شيلة مخيطة مع بطانة للرأس، طولها متران وعرضها 28 إنشًا. الفرق في الخلف وعند الرقبة.',
+        'find.h': 'بوتيك بيلا في الدحيل', 'find.p': 'تجربة النقابات والألثمة متاحة في البوتيك.', 'find.alt': 'داخل بوتيك بيلا في الدحيل', 'find.h1': 'السبت إلى الخميس', 'find.h1v': 'من 9 صباحًا إلى 10 مساءً', 'find.h2': 'الجمعة', 'find.h2v': 'من 2 ظهرًا إلى 10 مساءً', 'find.at': 'الموقع', 'find.map': 'بيلا على خرائط Google', 'find.tel': 'الهاتف', 'find.wa': 'سؤال عبر واتساب', 'find.ex': 'الاستبدال', 'find.exv': 'لا يُستبدل النقاب أو اللثام ولا يُسترجع بعد وضعه على الوجه.', 'wa.msg': 'السلام عليكم، لدي سؤال عن إحدى قطع بيلا.',
+        'bk.title': 'إتمام الطلب', 'bk.steps': 'خطوات الطلب', 'bk.s1': 'الاستلام', 'bk.s2': 'الموعد', 'bk.s3': 'بياناتكِ', 'bk.q1': 'كيف تودّين استلام طلبكِ؟', 'bk.addr': 'المنطقة والشارع ورقم المبنى', 'bk.addrPh': 'مثلًا: الوكرة، شارع 1025، مبنى 12', 'bk.city': 'الدولة والمدينة والعنوان', 'bk.cityPh': 'مثلًا: الكويت، السالمية، قطعة 4', 'bk.qday': 'في أي يوم تودّين استلام طلبكِ؟', 'bk.qcall': 'متى يناسبكِ أن يتصل بكِ البوتيك لتأكيد التوصيل؟', 'bk.qtime': 'في أي ساعة؟', 'bk.phone': 'رقم الجوال مع رمز الدولة إن كان خارج قطر', 'bk.note': 'ملاحظة على الطلب (اختياري)', 'bk.notePh': 'مثلًا: أودّ العباءة بلون كحلي',
+        'bk.summary': 'ملخص الطلب', 'bk.send': 'تأكيد الطلب', 'bk.demo': 'هذا نموذج تجريبي: يُحفظ الطلب على جهازكِ فقط، ولا يصل إلى البوتيك قبل إطلاق الموقع رسميًا. لا يُطلب منكِ أي دفع هنا.', 'bk.sample': 'المواعيد ضمن ساعات عمل البوتيك، ويؤكد البوتيك موعد التوصيل أو جاهزية التفصيل.',
+        'bk.err1': 'اختاري طريقة الاستلام.', 'bk.errA': 'اكتبي العنوان.', 'bk.errDay': 'اختاري اليوم والساعة.', 'bk.errTime': 'اختاري الساعة.', 'bk.errName': 'اكتبي اسمكِ.', 'bk.errPhone': 'اكتبي رقم جوال صحيحًا.',
+        'bk.doneT': 'حُفظ طلبكِ', 'bk.mineT': 'طلباتكِ من بيلا', 'bk.keep': 'الإبقاء على الطلب', 'bk.ref': 'رقم الطلب', 'bk.change': 'تغيير الموعد', 'bk.cancel': 'إلغاء الطلب', 'bk.sure': 'اضغطي مرة أخرى لتأكيد الإلغاء', 'bk.gone': 'أُلغي الطلب'
+      }),
+      en: Object.assign({}, WORDS.en, {
+        'meta.title': 'Bella | Abayas and niqabs, Duhail, Qatar', 'meta.description': 'Shop Bella abayas, sheilas, khimars and niqabs with prices. Delivery in Qatar, worldwide shipping or pickup from the Duhail boutique.',
+        'nav.shop': 'Shop', 'nav.umrah': 'Umrah abaya', 'nav.visit': 'Boutique', 'mine.open': 'My orders',
+        'hero.h': 'Abayas and niqabs from Duhail', 'hero.p': 'Ready to wear or made for you, delivered across Qatar and shipped worldwide.', 'hero.go': 'Shop the pieces', 'hero.alt': 'Black Bella abaya with curved panels',
+        'shop.h': 'Shop', 'shop.p': 'Prices in Qatari riyals, as the boutique published them on Instagram.', 'shop.filter': 'Category', 'shop.sort': 'Sort by', 'sort.0': 'Suggested', 'sort.1': 'Price: low to high', 'sort.2': 'Price: high to low',
+        'f.all': 'All', 'f.e': 'Embroidered', 'f.t': 'Tailored', 'f.p': 'Plain', 'f.v': 'Sheilas and khimars', 'f.n': 'Niqabs and face covers', 'add': 'Add to bag', 'see': 'Choose length',
+        'view.t': 'Piece', 'view.code': 'Model number', 'view.type': 'Type', 'view.set': 'In the set', 'view.len': 'Abaya length', 'len.0': 'I need help measuring', 'view.col': 'Colour', 'col.0': 'As in the photo', 'col.1': 'Another colour', 'col.q': 'Which colour would you like?', 'col.hint': 'The boutique confirms the colour is available.', 'col.err': 'Enter the colour you would like.', 'view.pick': 'Option', 'view.ig': 'This piece on Instagram', 'less': 'One fewer', 'plus': 'One more',
+        'bag.t': 'Bag', 'bag.none': 'Your bag is empty.', 'bag.go': 'Browse the shop', 'bag.total': 'Total', 'bag.out': 'Checkout', 'bag.rm': 'Remove', 'bag.ship': 'Delivery or shipping is not included; the boutique confirms it.',
+        'um.h': 'The Umrah abaya', 'um.p': 'One of Bella’s most requested pieces, with a plain sheila included. Tap the zips to see how they work.', 'um.go': 'Order the Umrah abaya', 'um.chest': 'Zip at the chest', 'um.chest2': 'Easy to put on, while the front stays closed.', 'um.neck': 'High covering collar', 'um.neck2': 'Rises to cover the neck under the sheila.', 'um.arm': 'Zip on the sleeve', 'um.arm2': 'Lift the sleeve for wudu, then close it.', 'um.pock': 'Two zipped pockets', 'um.pock2': 'For your phone and important papers.', 'um.draw': 'Drawing of the Umrah abaya with zips that open when tapped',
+        'sh.h': 'Four stitched sheila styles', 'sh.p': 'A sheila stitched to its under-cap, 2 metres long and 28 inches wide. The difference is at the back and the neck.',
+        'find.h': 'The Bella boutique in Duhail', 'find.p': 'Niqabs and face covers can be tried on at the boutique.', 'find.alt': 'Inside the Bella boutique in Duhail', 'find.h1': 'Saturday to Thursday', 'find.h1v': '9 am to 10 pm', 'find.h2': 'Friday', 'find.h2v': '2 pm to 10 pm', 'find.at': 'Location', 'find.map': 'Bella on Google Maps', 'find.tel': 'Phone', 'find.wa': 'Ask on WhatsApp', 'find.ex': 'Exchanges', 'find.exv': 'Niqabs and face covers cannot be exchanged or returned once worn on the face.', 'wa.msg': 'Hello, I have a question about one of Bella’s pieces.',
+        'bk.title': 'Checkout', 'bk.steps': 'Order steps', 'bk.s1': 'Delivery', 'bk.s2': 'Time', 'bk.s3': 'Details', 'bk.q1': 'How would you like to get your order?', 'bk.addr': 'Area, street and building number', 'bk.addrPh': 'For example: Al Wakrah, street 1025, building 12', 'bk.city': 'Country, city and address', 'bk.cityPh': 'For example: Kuwait, Salmiya, block 4', 'bk.qday': 'Which day will you pick it up?', 'bk.qcall': 'When should the boutique call to confirm delivery?', 'bk.qtime': 'What time?', 'bk.phone': 'Mobile number, with country code if outside Qatar', 'bk.note': 'Note on the order (optional)', 'bk.notePh': 'For example: I would like the abaya in navy',
+        'bk.summary': 'Order summary', 'bk.send': 'Confirm order', 'bk.demo': 'This is a concept: the order is saved on your device only and does not reach the boutique until the site goes live. No payment is taken here.', 'bk.sample': 'Times are within the boutique’s hours. The boutique confirms delivery or when a made-to-order piece is ready.',
+        'bk.err1': 'Choose how to get your order.', 'bk.errA': 'Enter the address.', 'bk.errDay': 'Choose a day and a time.', 'bk.errTime': 'Choose a time.', 'bk.errName': 'Enter your name.', 'bk.errPhone': 'Enter a valid mobile number.',
+        'bk.doneT': 'Your order is saved', 'bk.mineT': 'Your Bella orders', 'bk.keep': 'Keep it', 'bk.ref': 'Order number', 'bk.change': 'Change the time', 'bk.cancel': 'Cancel order', 'bk.sure': 'Tap again to cancel', 'bk.gone': 'Order cancelled'
+      })
+    };
+    /* Shared motion helpers. With "reduce motion" on, everything simply stays in place. */
+const MV = (() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, wait = [];
+  const check = () => { for (let i = wait.length - 1; i >= 0; i--) { const [el, fn, part] = wait[i]; if (!el.isConnected) { wait.splice(i, 1); continue; } const r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight * part && r.bottom > -4000) { wait.splice(i, 1); fn(el); } } };
+  let due = false; const soon = () => { if (!due) { due = true; requestAnimationFrame(() => { due = false; check(); }); } };
+  addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); addEventListener('load', soon);
+  /* runs fn once, when the element comes into view */
+  const seen = (el, fn, part) => { if (el) { wait.push([el, fn, part || .9]); soon(); } };
+  /* runs a drawing loop only while its element is on screen */
+  const loop = (el, fn) => { let on = false, id = 0; const step = (t) => { fn(t); id = on ? requestAnimationFrame(step) : 0; }; const set = (v) => { on = v && !document.hidden; if (on && !id) id = requestAnimationFrame(step); }; let vis = false; new IntersectionObserver((e) => { vis = e[e.length - 1].isIntersecting; set(vis); }).observe(el); document.addEventListener('visibilitychange', () => set(vis)); };
+  const watch = (el, fn) => { if (el) new MutationObserver(fn).observe(el, { childList: true }); };
+  /* the digits of a price roll into place; letters are left alone so Arabic keeps its joins */
+  const roll = (el) => {
+    if (calm || !el || el.querySelector('.mv-num')) return; const keep = el.innerHTML, tw = document.createTreeWalker(el, 4), list = []; while (tw.nextNode()) list.push(tw.currentNode);
+    list.forEach((n) => { if (!/\d/.test(n.data)) return; const f = document.createDocumentFragment(); n.data.split(/(\d[\d.,:]*)/).forEach((p) => { if (!/^\d/.test(p)) { f.append(p); return; } const s = document.createElement('span'); s.className = 'mv-num'; [...p].forEach((c) => { const i = document.createElement('i'); i.textContent = c; s.append(i); }); f.append(s); }); n.replaceWith(f); });
+    const d = el.querySelectorAll('.mv-num i'); d.forEach((i, k) => i.animate([{ transform: 'translateY(.75em)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 420, delay: k * 55, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }));
+    setTimeout(() => { if (el.isConnected && el.querySelector('.mv-num')) el.innerHTML = keep; }, 500 + d.length * 55);
+  };
+  const inView = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.height > 0 && r.bottom > 40 && r.top < innerHeight - 40; };
+  /* a small piece travels from what was tapped to where it is added up: the summary, or the button at the bottom of a phone */
+  const fly = (from, slip, html, size) => {
+    if (calm || !from) return; const bar = document.getElementById('barbtn'), to = inView(slip) ? slip : bar && inView(bar) ? bar : null; if (!to) return;
+    const a = from.getBoundingClientRect(), b = to.getBoundingClientRect(), n = document.createElement('div'); n.className = 'mv-fly'; n.setAttribute('aria-hidden', 'true'); n.style.width = n.style.height = size + 'px'; n.innerHTML = html; document.body.append(n);
+    const x0 = a.left + a.width / 2 - size / 2, y0 = a.top + a.height / 2 - size / 2, x1 = b.left + b.width / 2 - size / 2, y1 = to === bar ? b.top + 6 : Math.min(b.bottom, innerHeight) - size - 10, up = Math.min(y0, y1) - 70;
+    n.animate([{ transform: `translate(${x0}px,${y0}px) scale(.6)`, opacity: 1 }, { transform: `translate(${(x0 + x1) / 2}px,${up}px) scale(1.25) rotate(140deg)`, opacity: 1, offset: .5, easing: 'ease-in' }, { transform: `translate(${x1}px,${y1}px) scale(.7) rotate(300deg)`, opacity: .9 }], { duration: 720, easing: 'ease-out' }).onfinish = () => { n.remove(); if (to === bar) bar.animate([{ scale: 1 }, { scale: 1.045 }, { scale: 1 }], { duration: 320 }); };
+  };
+  return { calm, seen, loop, watch, roll, fly, inView, rtl: () => document.documentElement.dir === 'rtl', el: (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; } };
+})();
+    const qar = (n) => (LG() === 'ar' ? count(n, 'ريال واحد', 'ريالان', 'ريالات', 'ريالًا', 'ريال') : 'QAR ' + n.toLocaleString('en-US'));
+    /* id, kind, price in QAR, Arabic, English, Instagram post, { c: other colours offered, m: model number, o: options, s: pieces in the set } */
+    const GOODS = [
+      ['wave', 'p', 890, 'عباءة بقصّات متموّجة', 'Abaya with curved panels', 'DfABPkfsLdx'],
+      ['petal', 'e', 895, 'عباءة بتطريز زهور بيضاء', 'White blossom abaya', 'DgUtbFexqG2'],
+      ['umrah', 'p', 650, 'عباءة العمرة مع شيلة سادة', 'Umrah abaya with a plain sheila', 'Dg3CKFeM_Da'],
+      ['cocoa', 't', 890, 'عباءة لنن بنية بأوراق مشغولة', 'Brown linen abaya with leaves', 'DZhEoUdsfMF', { c: 1 }],
+      ['blush', 'e', 700, 'عباءة سوداء بياقة وردية', 'Black abaya with a blush collar', 'DZwl0ayMTeI'],
+      ['rose', 't', 700, 'عباءة السفر الوردية', 'Rose travel abaya', 'Daue4kHM9QZ', { c: 1 }],
+      ['cord', 'e', 750, 'عباءة بحافة من القيطان', 'Abaya with corded edging', 'DfAGlB0MCll'],
+      ['ivory', 'e', 1250, 'عباءة عاجية بأوراق بيضاء', 'Ivory abaya with white leaves', 'DZz2z_jMsbZ'],
+      ['navy', 'p', 800, 'عباءة كحلية بخطوط منحنية', 'Navy abaya with curved lines', 'De9OsUzsEBW'],
+      ['wine', 't', 850, 'عباءة خمرية بأزرار', 'Wine buttoned abaya', 'DgiUwc0s1N8'],
+      ['sage', 'e', 850, 'عباءة رمادية بأغصان مطرزة', 'Grey abaya with stitched branches', 'DVHtWlWDCmP', { m: '918' }],
+      ['duo', 't', 750, 'عباءة بلونين أسود وأبيض', 'Black and white abaya', 'DgN2j01R1X9', { c: 1 }],
+      ['plum', 'e', 690, 'عباءة أرجوانية بشريط مشغول', 'Purple abaya with a worked trim', 'DZpn3-TMbRR'],
+      ['frog', 'p', 690, 'عباءة بأزرار من القيطان', 'Abaya with corded buttons', 'De_9kaxsRfB'],
+      ['olive', 'e', 850, 'عباءة زيتونية بحبات لؤلؤية', 'Olive abaya with pearl beads', 'DVHtgD5jFDv', { m: '908' }],
+      ['ash', 't', 750, 'عباءة رمادية بقصّة البليزر', 'Grey blazer-cut abaya', 'DZz5rFjslVi'],
+      ['lace', 'e', 750, 'عباءة بدانتيل على الكتفين', 'Abaya with lace shoulders', 'De7XHlaM3qX'],
+      ['sea', 'e', 950, 'عباءة كحلية بتطريز على الكتفين', 'Navy abaya with stitched shoulders', 'DVHtP-EjLBg', { m: '910' }],
+      ['indigo', 't', 950, 'عباءة كريب إيطالي كحلية', 'Navy Italian crepe abaya', 'DgiXt4qM1J_', { c: 1 }],
+      ['mist', 'e', 890, 'عباءة لنن زرقاء بأغصان بيضاء', 'Blue linen abaya with white sprigs', 'DZhHXXDMgMP', { c: 1 }],
+      ['tweed', 't', 900, 'عباءة تويد بأزرار ذهبية', 'Tweed abaya with gold buttons', 'DgSMs91M1al', { c: 1 }],
+      ['velvet', 'p', 750, 'عباءة مخمل بنفسجية داكنة', 'Deep violet velvet abaya', 'DfZSFRuscKl'],
+      ['bloom', 'e', 980, 'عباءة وردية بأزهار مشغولة', 'Pink abaya with worked flowers', 'DgX_xk0R0wa', { c: 1 }],
+      ['taupe', 't', 750, 'عباءة بنية فاتحة بجيبين', 'Taupe abaya with pockets', 'DZsNgKas5g7'],
+      ['sand', 't', 680, 'عباءة رملية بأزرار', 'Sand buttoned abaya', 'DbcqUu5sTNd'],
+      ['star', 'e', 1200, 'عباءة سوداء بحبات لامعة', 'Black abaya with fine beads', 'DWY__FfDOE6', { m: '950' }],
+      ['crystal', 'e', 1450, 'عباءة سوداء بصدر مشغول', 'Black abaya with a beaded front', 'DbhskyzMYWe'],
+      ['spark', 'e', 1550, 'عباءة بكتف مشغول بالفضي', 'Abaya with a silver-worked shoulder', 'DXoRlCxDPE8'],
+      ['night', 'e', 1800, 'عباءة واسعة بحبات متناثرة', 'Wide abaya with scattered beads', 'Dba5XTTMswl'],
+      ['sh1', 'v', 180, 'شيلة مخيطة بأربعة تصاميم', 'Stitched sheila, four styles', 'DWhaaNRjIOa', { o: [['تغطي الرقبة', 'Covers the neck', 180, 'sh1'], ['مغلقة من الخلف', 'Closed at the back', 180, 'sh2'], ['بربطة من الخلف', 'Tied at the back', 180, 'sh3'], ['مفتوحة من الخلف', 'Open at the back', 180, 'sh4']] }],
+      ['tie', 'v', 130, 'شيلة الربطة', 'Tie sheila', 'Dd7LqqZR-PN'],
+      ['crinkle', 'v', 120, 'شيلة مجعّدة', 'Crinkled sheila', 'DWcxfHkjGHK'],
+      ['kh2', 'v', 290, 'خمار كويتي من ثلاث قطع', 'Kuwaiti khimar, three pieces', 'Dga6HUssiaw'],
+      ['kh3', 'v', 195, 'خمار إماراتي من طبقة واحدة', 'Emirati khimar, one layer', 'DXYg1pwDES9'],
+      ['kh1', 'v', 320, 'خمار بأكمام', 'Khimar with sleeves', 'DZr1Hi6smOg'],
+      ['niqab', 'n', 95, 'نقاب سعودي', 'Saudi niqab', 'Daw2MaiMs2t', { o: [['قطعة واحدة', 'One piece', 95], ['ثلاث قطع', 'Three pieces', 180]] }],
+      ['lith1', 'n', 100, 'لثام كويتي مع مثبّت', 'Kuwaiti face cover with adjuster', 'DgQDmmSMVk5', { s: 2 }],
+      ['lith2', 'n', 120, 'لثام على شكل كمامة بمطاط على الرأس', 'Mask-shaped face cover, head elastic', 'DYFLz5QMvTD', { s: 2 }]
+    ].map(([id, k, p, ar, en, ig, x]) => Object.assign({ id, k, p, n: { ar, en }, ig }, x));
+    const shot = (id, s) => { const g = good(id); return (g.o && g.o[s] && g.o[s][3]) || id; };
+    const good = (id) => GOODS.find((g) => g.id === id), nameOf = (g) => g.n[LG()], worn = (g) => 'etp'.includes(g.k);
+    const KIND = { e: ['عباءة مشغولة', 'Embroidered abaya'], t: ['عباءة', 'Abaya'], p: ['عباءة', 'Abaya'], v: ['شيلة أو خمار', 'Sheila or khimar'], n: ['نقاب أو لثام', 'Niqab or face cover'] };
+    const LENS = [0, 50, 52, 54, 56, 58, 60, 62], lenName = (n) => (n ? both(count(n, 'إنش', 'إنشان', 'إنشات', 'إنشًا', 'إنش'), n + ' inches') : T('len.0'));
+    /* A bag line is [product id, length or option index, colour, quantity] */
+    const each = (l) => { const g = good(l[0]); return g.o ? g.o[l[1]][2] : g.p; };
+    const detail = (l) => { const g = good(l[0]); return [g.o ? both(g.o[l[1]][0], g.o[l[1]][1]) : worn(g) ? (l[1] ? both('الطول ', '') + lenName(l[1]) : T('len.0')) : '', g.s ? both('عدد 2', 'Set of 2') : '', l[2] ? both('اللون: ', 'Colour: ') + esc(l[2]) : ''].filter(Boolean).join(' · '); };
+    const fits = (l) => { const g = Array.isArray(l) && good(l[0]); return g && l[3] > 0 && (l[2] === 0 || typeof l[2] === 'string') && (g.o ? !!g.o[l[1]] : worn(g) ? LENS.includes(l[1]) : l[1] === 0); };
+    const sumOf = (b) => b.reduce((t, l) => t + each(l) * l[3], 0), pieces = (b) => b.reduce((t, l) => t + l[3], 0);
+    let BAG = []; try { BAG = (JSON.parse(localStorage.getItem('bella-bag')) || []).filter(fits); } catch (e) {}
+    const setBag = (b) => { BAG = b.filter((l) => l[3] > 0); try { localStorage.setItem('bella-bag', JSON.stringify(BAG)); } catch (e) {} document.dispatchEvent(new Event('bag')); };
+    const addTo = (id, s, c, n) => { const b = BAG.map((l) => l.slice()), l = b.find((x) => x[0] === id && x[1] === s && x[2] === c); l ? (l[3] = Math.min(20, l[3] + n)) : b.push([id, s, c, n]); setBag(b); };
+
+    (function () {
+      const $ = (id) => document.getElementById(id), view = $('view'), bag = $('bag'), X = '<button type="button" class="x" data-x aria-label="';
+      const ICON = '"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
+      const HOOK = '<svg viewBox="0 0 44 26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M22 14V9c4 0 5-2 5-4s-2-4-5-4-5 2-5 4M22 14L3 25h38z"/></svg>';
+      const buy = (g) => (worn(g) || g.o ? '<button type="button" class="btn btn-ghost" data-see="' + g.id + '" aria-label="' + esc(T(g.o ? 'view.pick' : 'see') + ': ' + nameOf(g)) + '">' + T(g.o ? 'view.pick' : 'see') + '</button>' : '<button type="button" class="btn btn-ghost" data-add="' + g.id + '" aria-label="' + esc(T('add') + ': ' + nameOf(g)) + '">' + T('add') + '</button>');
+
+      /* ---------- SHOP: every piece hangs from the rail and swings when it is moved ---------- */
+      let kind = 'all', sort = '0', all = false;
+      const swing = (el, i, big) => { if (!MV.calm) el.animate([14, -10, 6, -3.5, 1.6, 0].map((d) => ({ transform: 'rotate(' + d * (big || .55) * (i % 2 ? 1 : -1) + 'deg)', easing: 'ease-in-out' })), { duration: 1900, delay: (i % 4) * 90 }); };
+      const list = () => { const l = GOODS.filter((g) => kind === 'all' || g.k === kind); return sort === '0' ? l : l.slice().sort((a, b) => (sort === '1' ? a.p - b.p : b.p - a.p)); };
+      const shop = () => {
+        const had = document.activeElement && document.activeElement.dataset.f, l = list(), cut = !all && l.length > 14 ? l.slice(0, 12) : l;
+        $('tabs').innerHTML = ['all', 'e', 't', 'p', 'v', 'n'].map((k) => '<button type="button" class="chip" data-f="' + k + '" aria-pressed="' + (k === kind) + '">' + T('f.' + k) + '</button>').join(''); if (had) $('tabs').querySelector('[data-f="' + had + '"]').focus({ preventScroll: true });
+        $('sort').innerHTML = ['0', '1', '2'].map((v) => '<option value="' + v + '"' + (v === sort ? ' selected' : '') + '>' + T('sort.' + v) + '</option>').join('');
+        $('goods').innerHTML = cut.map((g) => '<article class="good"><button type="button" class="see" data-see="' + g.id + '"><span class="hang">' + HOOK + '<span class="im"><img src="assets/img/' + g.id + '.jpg" width="800" height="1067" loading="lazy" alt=""></span></span><span class="n">' + nameOf(g) + '</span></button><p class="p">' + (g.o && g.o.some((o) => o[2] !== g.p) ? both('من ', 'from ') : '') + qar(g.p) + (g.s ? ' <small style="display:inline">' + both('لعدد 2', 'for 2') + '</small>' : '') + '</p>' + buy(g) + '</article>').join('');
+        [...$('goods').children].forEach((c, i) => MV.seen(c, () => swing(c.querySelector('.hang'), i), .85));
+        $('more').parentElement.hidden = cut.length === l.length; $('more').textContent = both('عرض القطع كلها (' + l.length + ')', 'Show all ' + l.length + ' pieces');
+      };
+      if (matchMedia('(hover: hover)').matches) $('goods').addEventListener('pointerover', (e) => { const s = e.target.closest('.see'); if (s && !s.contains(e.relatedTarget) && !s.querySelector('.hang').getAnimations().length) swing(s.querySelector('.hang'), 1, .28); });
+      $('tabs').addEventListener('click', (e) => { const b = e.target.closest('[data-f]'); if (b) { kind = b.dataset.f; all = false; shop(); } });
+      $('sort').addEventListener('change', (e) => { sort = e.target.value; shop(); });
+      $('more').addEventListener('click', () => { all = true; shop(); $('goods').children[12].querySelector('button').focus({ preventScroll: true }); });
+
+      /* ---------- UMRAH ABAYA: a drawing whose zips open ---------- */
+      const PARTS = ['chest', 'neck', 'arm', 'pock'], on = { chest: false, neck: true, arm: false, pock: false };
+      const zip = (part, x1, y1, len, rot, w) => '<g class="ab-hot" data-um="' + part + '"><g transform="translate(' + x1 + ' ' + y1 + ') rotate(' + rot + ')"><path class="gap" d="M0 0C' + w + ' ' + len * .3 + ' ' + w * .8 + ' ' + len * .8 + ' 0 ' + len + 'C' + -w * .8 + ' ' + len * .8 + ' ' + -w + ' ' + len * .3 + ' 0 0z"/><path class="teeth" d="M0 0V' + len + '"/><rect class="tab" style="--to:translateY(' + (len - 12) + 'px)" x="-4" y="-2" width="8" height="15" rx="3"/><circle class="halo" cx="0" cy="' + len / 2 + '" r="15"/><rect x="-24" y="-12" width="48" height="' + (len + 24) + '" fill="transparent"/></g></g>';
+      const umrah = () => {
+        $('umdraw').innerHTML = '<svg viewBox="20 24 380 540" role="img" aria-label="' + T('um.draw') + '"><g class="ab-hot" data-um="neck"><path class="collar ab" d="M178 92C176 70 182 56 188 52Q210 62 232 52C238 56 244 70 242 92Q210 112 178 92z" stroke="#C9A5BE" stroke-width="1.5"/></g><path class="ab" d="M172 84Q210 104 248 84L302 110Q348 170 376 306L328 324Q306 250 288 216L306 536Q210 556 114 536L132 216Q114 250 92 324L44 306Q72 170 118 110Z"/><path class="ab-l" d="M210 97V545M172 300Q160 430 150 541M248 300Q260 430 270 541M288 216Q276 180 280 150M132 216Q144 180 140 150"/>' +
+          zip('chest', 210, 108, 118, 0, 15) + zip('arm', 318, 222, 92, -21, 11) + zip('arm', 102, 222, 92, 21, 11) + zip('pock', 268, 292, 70, -9, 10) + zip('pock', 152, 292, 70, 9, 10) + '</svg>';
+        $('umlist').innerHTML = PARTS.map((p) => '<li><button type="button" data-um="' + p + '" aria-pressed="false"><b>' + T('um.' + p) + '</b><small>' + T('um.' + p + '2') + '</small><svg viewBox="0 0 16 34" aria-hidden="true"><path d="M8 0v34" stroke="currentColor" stroke-width="3" stroke-dasharray="2 3" opacity=".45"/><rect class="pull" x="3" y="0" width="10" height="13" rx="3" fill="currentColor"/></svg></button></li>').join(''); $('umprice').textContent = qar(650); paint();
+      };
+      const paint = () => PARTS.forEach((p) => { $('umdraw').querySelectorAll('[data-um="' + p + '"]').forEach((g) => g.classList.toggle('on', on[p])); $('umlist').querySelector('[data-um="' + p + '"]').setAttribute('aria-pressed', on[p]); });
+      $('umrah').addEventListener('click', (e) => { const b = e.target.closest('[data-um]'); if (b) { on[b.dataset.um] = !on[b.dataset.um]; paint(); } });
+      MV.seen($('umdraw'), () => { if (!MV.calm) ['chest', 'arm', 'pock'].forEach((p, i) => { setTimeout(() => { on[p] = true; paint(); }, 500 + i * 420); setTimeout(() => { on[p] = false; paint(); }, 2300 + i * 420); }); }, .6);
+
+      /* ---------- FOUR STITCHED SHEILAS ---------- */
+      const SH = [['sh1', 'تغطي الرقبة', 'Covers the neck'], ['sh2', 'مغلقة من الخلف', 'Closed at the back'], ['sh3', 'بربطة من الخلف', 'Tied at the back'], ['sh4', 'مفتوحة من الخلف', 'Open at the back']];
+      const four = () => { $('four').innerHTML = SH.map((s) => '<article><div class="im"><img src="assets/img/' + s[0] + '.jpg" width="344" height="284" loading="lazy" alt=""></div><h3>' + both(s[1], s[2]) + '</h3><p>' + qar(180) + '</p>' + '<button type="button" class="btn btn-ghost" data-see="sh1" data-o="' + SH.indexOf(s) + '" aria-label="' + esc(both('اختيار: ' + s[1], 'Choose: ' + s[2])) + '">' + both('اختيار', 'Choose') + '</button></article>').join(''); [...$('four').children].forEach((c, i) => MV.seen(c, () => { if (!MV.calm) c.querySelector('img').animate([{ clipPath: 'inset(0 0 100% 0)', transform: 'translateY(-24px)' }, { clipPath: 'inset(0)', transform: 'none' }], { duration: 900, delay: i * 130, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }); })); };
+
+      /* ---------- PRODUCT ---------- */
+      let v = null; const start = (id, o) => ({ id, s: +o || 0, c: 0, n: 1, cn: '' });
+      const product = () => {
+        const g = good(v.id), had = document.activeElement && document.activeElement.dataset.v, row = (a, b) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>';
+        view.innerHTML = X + esc(T('bk.close')) + ICON + '<div class="pv"><img src="assets/img/' + shot(g.id, v.s) + '.jpg" width="800" height="1067" alt="' + esc(nameOf(g)) + '"><div class="pv-t"><h2>' + nameOf(g) + '</h2><p class="p">' + qar(each([v.id, v.s, v.c, 1])) + '</p>' +
+          (g.o ? '<div class="tabs" role="group" aria-label="' + T('view.pick') + '">' + g.o.map((s, i) => '<button type="button" class="chip" data-v="s' + i + '" aria-pressed="' + (i === v.s) + '">' + both(s[0], s[1]) + '</button>').join('') + '</div>' : '') +
+          (worn(g) ? '<label class="fld">' + T('view.len') + '<select data-v="len">' + LENS.map((n) => '<option value="' + n + '"' + (n === v.s ? ' selected' : '') + '>' + lenName(n) + '</option>').join('') + '</select></label>' : '') +
+          (g.c ? '<div class="tabs" role="group" aria-label="' + T('view.col') + '">' + [0, 1].map((i) => '<button type="button" class="chip" data-v="c' + i + '" aria-pressed="' + (i === v.c) + '">' + T('col.' + i) + '</button>').join('') + '</div>' + (v.c ? '<label class="fld">' + T('col.q') + '<input id="vcol" maxlength="30" autocomplete="off" aria-describedby="vcolh" value="' + esc(v.cn) + '"></label><p class="hint" id="vcolh" role="status">' + T('col.hint') + '</p>' : '') : '') +
+          '<dl>' + row(T('view.type'), both(...KIND[g.k])) + (g.s ? row(T('view.set'), g.s) : '') + (g.m ? row(T('view.code'), g.m) : '') + '</dl>' + (g.k === 'n' ? '<p class="hint">' + T('find.exv') + '</p>' : '') + '<a class="link" href="https://www.instagram.com/p/' + g.ig + '/" target="_blank" rel="noopener">' + T('view.ig') + '</a>' +
+          '<div class="pv-add"><span class="qty"><button type="button" data-v="-" aria-label="' + T('less') + '">−</button><b aria-live="polite">' + v.n + '</b><button type="button" data-v="+" aria-label="' + T('plus') + '">+</button></span><button type="button" class="btn btn-primary" data-v="add">' + T('add') + '</button></div></div></div>';
+        if (had) view.querySelector('[data-v="' + had + '"]')?.focus();
+      };
+      view.addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (!b) return; const a = b.dataset.v; if (a === 'add') { if (v.c && v.cn.length < 2) { $('vcolh').textContent = T('col.err'); $('vcolh').classList.add('bad'); $('vcol').focus(); return; } view.close(); addTo(v.id, v.s, v.c ? v.cn : 0, v.n); openBag(); return; } if (a === '+') v.n = Math.min(20, v.n + 1); else if (a === '-') v.n = Math.max(1, v.n - 1); else v[a[0]] = +a[1]; product(); });
+      view.addEventListener('input', (e) => { if (e.target.id === 'vcol') v.cn = e.target.value.trim(); });
+      view.addEventListener('change', (e) => { if (e.target.dataset.v === 'len') v.s = +e.target.value; });
+
+      /* ---------- BAG ---------- */
+      const draw = () => {
+        const n = pieces(BAG); document.querySelectorAll('[data-bag]').forEach((b) => { b.textContent = T('bag.t') + (n ? ' (' + n + ')' : ''); });
+        const f = document.activeElement && bag.contains(document.activeElement) && document.activeElement.dataset.q;
+        bag.innerHTML = '<div class="bag-h"><h2>' + T('bag.t') + '</h2>' + X + esc(T('bk.close')) + ICON + '</div><div class="bag-l">' + (BAG.length ? '<ul>' + BAG.map((l, i) => { const g = good(l[0]); return '<li><img src="assets/img/' + shot(l[0], l[1]) + '.jpg" width="76" height="95" alt=""><div><h3>' + nameOf(g) + '</h3><p>' + (detail(l) ? detail(l) + '<br>' : '') + qar(each(l) * l[3]) + '</p><div class="r"><span class="qty"><button type="button" data-q="' + i + '-" aria-label="' + esc(T('less') + ': ' + nameOf(g)) + '">−</button><b>' + l[3] + '</b><button type="button" data-q="' + i + '+" aria-label="' + esc(T('plus') + ': ' + nameOf(g)) + '">+</button></span><button type="button" class="link" data-q="' + i + 'x" aria-label="' + esc(T('bag.rm') + ': ' + nameOf(g)) + '">' + T('bag.rm') + '</button></div></div></li>'; }).join('') + '</ul>' : '<div class="none"><p>' + T('bag.none') + '</p><button type="button" class="btn btn-ghost" data-shop>' + T('bag.go') + '</button></div>') + '</div>' +
+          (BAG.length ? '<div class="bag-f"><p class="t"><span>' + T('bag.total') + '</span><span>' + qar(sumOf(BAG)) + '</span></p><p class="hint">' + T('bag.ship') + '</p><button type="button" class="btn btn-primary" data-book>' + T('bag.out') + '</button></div>' : '');
+        if (f) (bag.querySelector('[data-q="' + f + '"]') || bag.querySelector('[data-x]')).focus();
+      };
+      const openBag = () => { if (!bag.open) { bag.showModal(); const l = bag.querySelector('li:last-child img'); if (l && !MV.calm) l.animate([{ transform: 'translateY(-60px) rotate(-8deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, delay: 160, easing: 'cubic-bezier(.23,1,.32,1)', fill: 'backwards' }); MV.roll(bag.querySelector('.t span:last-child')); } };
+      bag.addEventListener('click', (e) => {
+        const q = e.target.closest('[data-q]'); if (q) { const b = BAG.map((l) => l.slice()), i = parseInt(q.dataset.q, 10), a = q.dataset.q.slice(-1); b[i][3] = a === 'x' ? 0 : Math.min(20, b[i][3] + (a === '+' ? 1 : -1)); setBag(b); return; }
+        if (e.target.closest('[data-shop]')) { bag.close(); $('shop').scrollIntoView(); } else if (e.target.closest('[data-book]')) bag.close();
+      });
+      [view, bag].forEach((d) => d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-x]')) d.close(); }));
+      document.addEventListener('click', (e) => { const a = e.target.closest('[data-add]'), s = e.target.closest('[data-see]'), b = e.target.closest('[data-bag]');
+        if (a) { addTo(a.dataset.add, 0, 0, 1); openBag(); } else if (s) { v = start(s.dataset.see, s.dataset.o); product(); view.showModal(); } else if (b) { if (b.closest('#menu')) document.querySelector('[data-menu-close]').click(); openBag(); } });
+      document.addEventListener('bag', draw); document.addEventListener('langchange', () => { shop(); umrah(); four(); draw(); if (view.open) product(); });
+
+      /* ---------- THE VEIL: a sheer sheila hangs over the photo, is drawn aside, and keeps moving in the air. Touch it and it gives. ---------- */
+      const stage = $('stage');
+      if (!MV.calm && stage) {
+        const cv = document.createElement('canvas'); cv.setAttribute('aria-hidden', 'true'); stage.append(cv); const c = cv.getContext('2d'), NX = 46, NY = 18, P = []; let W = 0, H = 0, t0 = 0, last = 0, mx = -999, my = 0, vx = 0;
+        const size = () => { const r = stage.getBoundingClientRect(); if (Math.abs(r.width - W) < 2 && Math.abs(r.height - H) < 2) return; const d = Math.min(2, devicePixelRatio || 1); W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); P.length = 0; const o = t0 && last - t0 > 2600 ? 1 : 0; for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const x = top(i, o), y = j / (NY - 1) * H * 1.02; P.push({ x, y, a: x, b: y }); } };
+        /* the rail: spread across the photo, then gathered at its side */
+        const top = (i, o) => { const u = i / (NX - 1), open = W * (-.03 + u * 1.06), shut = W * (.8 + u * .24); return open + (shut - open) * o; };
+        const ease = (x) => (x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+        const move = (e) => { const r = stage.getBoundingClientRect(), x = e.clientX - r.left; vx = Math.max(-26, Math.min(26, x - mx)); mx = x; my = e.clientY - r.top; }; stage.addEventListener('pointermove', move); stage.addEventListener('pointerleave', () => { mx = -999; });
+        const step = (t) => {
+          if (!t0) t0 = t; size(); if (t - last < 14) return; last = t; const s = (t - t0) / 1000, o = ease(Math.max(0, Math.min(1, (s - .55) / 2.1))), ry = H * 1.02 / (NY - 1), maxX = W * 1.3 / (NX - 1);
+          for (let j = 0; j < NY; j++) for (let i = 0; i < NX; i++) { const p = P[j * NX + i]; if (!j) { p.x = top(i, o); p.y = -4; p.a = p.x; p.b = p.y; continue; }
+            const wind = (Math.sin(s * 1.1 + j * .22 + i * .1) + Math.sin(s * .47 + i * .3)) * .05 * (j / NY) * (W / 400), dx = (p.x - p.a) * .965, dy = (p.y - p.b) * .965; p.a = p.x; p.b = p.y; p.x += dx + wind; p.y += dy + .32;
+            const mdx = p.x - mx, mdy = p.y - my, md = Math.hypot(mdx, mdy), R = W * .16; if (md < R) p.x += vx * .32 * (1 - md / R); }
+          vx *= .8;
+          for (let k = 0; k < 5; k++) for (let j = 1; j < NY; j++) for (let i = 0; i < NX; i++) { const p = P[j * NX + i], q = P[(j - 1) * NX + i]; let dx = p.x - q.x, dy = p.y - q.y, d = Math.hypot(dx, dy) || 1; if (d > ry) { const f = (d - ry) / d; if (j === 1) { p.x -= dx * f; p.y -= dy * f; } else { p.x -= dx * f * .5; p.y -= dy * f * .5; q.x += dx * f * .5; q.y += dy * f * .5; } }
+            if (i) { const l = P[j * NX + i - 1]; dx = p.x - l.x; dy = p.y - l.y; d = Math.hypot(dx, dy) || 1; if (d > maxX) { const f = (d - maxX) / d * .5; p.x -= dx * f; p.y -= dy * f; l.x += dx * f; l.y += dy * f; } } }
+          c.clearRect(0, 0, W, H); c.lineWidth = .8; const full = W / (NX - 1);
+          for (let i = 0; i < NX - 1; i++) for (let j = 0; j < NY - 1; j++) { const a = P[j * NX + i], b = P[j * NX + i + 1], d = P[(j + 1) * NX + i + 1], e = P[(j + 1) * NX + i], tight = Math.min(1, Math.abs(b.x - a.x) / full), f = (Math.sin(i * .82 + j * .13 + s * .35) + Math.sin(i * .37 - s * .2) * .6) * .32 + .5, g = Math.round(18 + f * 26 * tight + (1 - tight) * f * 34); c.fillStyle = c.strokeStyle = 'rgb(' + (g + 4) + ',' + g + ',' + (g + 7) + ')'; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.lineTo(d.x, d.y); c.lineTo(e.x, e.y); c.closePath(); c.fill(); c.stroke(); }
+          cv.style.opacity = .74 + o * .16;
+        };
+        MV.loop(stage, step);
+      }
+    })();
+
+    const WAYS = [['home', 'توصيل داخل قطر', 'Delivery in Qatar'], ['ship', 'شحن دولي', 'International shipping'], ['shop', 'استلام من بوتيك الدحيل', 'Pick up from the Duhail boutique']], wayName = (id) => { const w = WAYS.find((x) => x[0] === id); return w ? both(w[1], w[2]) : ''; };
+    const BK = {
+      key: 'bella-orders', prefix: 'BL', name: 'Bella, Duhail', utc: 3, reach: 30,
+      phone: { re: /^([3567]\d{7}|\d{10,14})$/, norm: (d) => d.replace(/^00/, '').replace(/^974(?=\d{8}$)/, ''), hint: '3xxxxxxx', test: '33001234' },
+      blank: () => ({ items: [], way: null, addr: '' }), enter: (S) => { S.items = BAG.map((l) => l.slice()); }, saved: () => setBag([]),
+      dayKey: (S) => (S.way === 'shop' ? 'bk.qday' : 'bk.qcall'), open: () => true, slots: (S, d) => { const f = d.getDay() === 5, l = []; for (let h = f ? 14 : 9; h < 22; h++) l.push(h); return l; }, minutes: () => 30, title: (k) => k.items.map((l) => nameOf(good(l[0])) + ' × ' + l[3]).join(both('، ', ', ')), place: (k) => (k.way === 'shop' ? wayName('shop') : k.addr),
+      steps: [
+        { id: 'way', key: 'bk.s1', ok: (S) => S.items.length > 0 && !!S.way && (S.way === 'shop' || S.addr.trim().length > 4), err: (S) => (S && S.way ? 'bk.errA' : 'bk.err1'),
+          html: (S, H) => '<fieldset aria-labelledby="bk-q">' + H.q('bk.q1') + '<div class="opts">' + WAYS.map((w) => H.opt('bk-way', w[0], S.way === w[0], both(w[1], w[2]))).join('') + '</div></fieldset>' + (S.way && S.way !== 'shop' ? '<div class="bk-field"><label for="bk-addr">' + T(S.way === 'ship' ? 'bk.city' : 'bk.addr') + '</label><input id="bk-addr" name="bk-addr" autocomplete="street-address" aria-describedby="bk-err" placeholder="' + esc(T(S.way === 'ship' ? 'bk.cityPh' : 'bk.addrPh')) + '" value="' + esc(S.addr) + '"></div>' : ''),
+          change: (t, S) => { if (t.name === 'bk-addr') { S.addr = t.value; return false; } S.way = t.value; return true; },
+          sum: (k) => wayName(k.way) + (k.way !== 'shop' ? '<span class="bk-line"><small>' + esc(k.addr) + '</small></span>' : '') + k.items.map((l) => '<span class="bk-line">' + nameOf(good(l[0])) + ' × ' + l[3] + ' <small>· ' + (detail(l) ? detail(l) + ' · ' : '') + qar(each(l) * l[3]) + '</small></span>').join('') + '<span class="bk-line bk-total">' + T('bag.total') + ': ' + qar(sumOf(k.items)) + '</span><span class="bk-line"><small>' + T('bag.ship') + '</small></span>' },
+        { id: 'time', key: 'bk.s2' }, { id: 'you', key: 'bk.s3' }
+      ]
+    };
+
+    /* ---------- BOOKING: finishes here, on the site. At launch, store() posts to the business's own calendar. ---------- */
+    (function () {
+      const box = document.getElementById('booking'), $ = (s) => box.querySelector(s), STEPS = BK.steps, LAST = STEPS.length, AT = STEPS.findIndex((s) => s.id === 'time') + 1;
+      const panel = $('.bk-panel'), body = $('.bk-body'), nav = $('.bk-steps'), err = $('.bk-err'), back = $('[data-bk-back]'), next = $('[data-bk-next]'), final = $('[data-bk-final]'), done = $('[data-bk-done]');
+      nav.style.gridTemplateColumns = 'repeat(' + LAST + ', 1fr)';
+      const pad = (v) => String(v).padStart(2, '0');
+      const iso = (d) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      const fromIso = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+      const fmt = (d, o) => new Intl.DateTimeFormat(LG() === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', o).format(d);
+      const blank = () => Object.assign({ day: null, time: null, name: '', phone: '', note: '', ref: null }, BK.blank());
+      let S = blank(), step = 1, view = 'flow', opener = null, sure = null, month = null, mem = [], calUrls = [];
+      /* Upcoming bookings on this device, soonest first */
+      const load = () => { let l = mem; try { l = JSON.parse(localStorage.getItem(BK.key)) || []; } catch (e) {} const t = iso(new Date()); return [].concat(l).filter((b) => b && b.day >= t).sort((a, b) => (a.day + pad(a.time)).localeCompare(b.day + pad(b.time))); };
+      const store = (l) => { mem = l; try { l.length ? localStorage.setItem(BK.key, JSON.stringify(l)) : localStorage.removeItem(BK.key); } catch (e) {} mine(); };
+      const mine = () => document.querySelectorAll('[data-mybk]').forEach((b) => { b.hidden = !load().length; });
+
+      const today = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); };
+      const plus = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+      const slots = (day) => { const n = new Date(), all = BK.slots(S, fromIso(day)); return iso(n) === day ? all.filter((h) => h >= n.getHours() + 2) : all; };
+      const open = (d) => d >= plus(today(), BK.lead || 0) && d <= plus(today(), BK.reach || 60) && BK.open(d, S) && slots(iso(d)).length > 0;
+      const firstDay = () => { for (let i = BK.lead || 0; i <= (BK.reach || 60); i++) if (open(plus(today(), i))) return plus(today(), i); return today(); };
+      const days = () => { const out = []; for (let i = 0; out.length < 14 && i < 40; i++) { const d = plus(today(), i); if (open(d)) out.push(d); } return out; };
+      const timeText = (v) => (((+v + 11) % 12) + 1) + ':00 ' + (LG() === 'ar' ? (+v < 12 ? 'ص' : 'م') : (+v < 12 ? 'am' : 'pm'));
+      const whenText = (k) => fmt(fromIso(k.day), { weekday: 'long', day: 'numeric', month: 'long' }) + (LG() === 'ar' ? '، ' : ', ') + timeText(k.time);
+      const digits = (s) => BK.phone.norm(s.replace(/[٠-٩]/g, (c) => c.charCodeAt(0) - 1632).replace(/[^\d]/g, ''));
+      const phoneOk = () => BK.phone.re.test(digits(S.phone));
+      const okTime = () => !!S.day && !!S.time && open(fromIso(S.day)) && slots(S.day).includes(+S.time);
+      const ok = (n) => { const st = STEPS[n - 1]; return st.id === 'time' ? okTime() : st.id === 'you' ? S.name.trim().length > 1 && phoneOk() : st.ok(S); };
+      const reach = (n) => { for (let i = 1; i < n; i++) if (!ok(i)) return false; return true; };
+      const firstOpen = () => { for (let i = 1; i < LAST; i++) if (!ok(i)) return i; return LAST; };
+
+      const opt = (name, value, on, inner, cls, type, off) => '<label class="opt ' + (cls || '') + '"><input type="' + (type || 'radio') + '" name="' + name + '" value="' + esc(value) + '"' + (on ? ' checked' : '') + (off ? ' disabled' : '') + '><span>' + inner + '</span></label>';
+      const q = (k, id) => '<p class="bk-q" id="' + (id || 'bk-q') + '" tabindex="-1">' + T(k) + '</p>';
+      const H = { opt, q, fmt };
+      const sum = (edit, k = S) => '<div class="bk-sum"><dl>' + STEPS.map((st, i) => [i + 1, T(st.key), st.id === 'time' ? whenText(k) : st.id === 'you' ? esc(k.name.trim()) + ' · <bdi dir="ltr">' + digits(k.phone) + '</bdi>' : st.sum(k)]).filter((r) => !edit || r[0] !== LAST).map(([n, t, v]) =>
+        '<div><dt>' + t + '</dt><dd>' + v + '</dd>' + (edit ? '<button type="button" class="bk-edit" data-bk-go="' + n + '" aria-label="' + esc(T('bk.edit') + ': ' + t) + '">' + T('bk.edit') + '</button>' : '') + '</div>').join('') + '</dl></div>';
+      const field = (id, k, input) => '<div class="bk-field"><label for="' + id + '">' + T(k) + '</label>' + input + '</div>';
+
+      const utc = (day, h) => { const [y, m, d] = day.split('-').map(Number); return new Date(Date.UTC(y, m - 1, d, h - BK.utc)); };
+      const stamp = (d) => d.toISOString().replace(/[-:]|\.\d+/g, '');
+      function ics(k) {
+        const safe = (s) => s.replace(/([,;])/g, '\\$1');
+        const txt = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//' + BK.name + '//Booking//EN', 'BEGIN:VEVENT', 'UID:' + k.ref + '@' + BK.key, 'DTSTAMP:' + stamp(new Date()), 'DTSTART:' + stamp(utc(k.day, +k.time)), 'DURATION:PT' + BK.minutes(k) + 'M', 'SUMMARY:' + safe(BK.name + ': ' + BK.title(k)), 'LOCATION:' + safe(BK.place(k)), 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
+        const u = URL.createObjectURL(new Blob([txt], { type: 'text/calendar' })); calUrls.push(u); return u;
+      }
+      const card = (k) => '<div class="bk-card"><p>' + T('bk.ref') + ': <bdi class="bk-ref" dir="ltr">' + k.ref + '</bdi></p>' + sum(false, k) + '<div class="bk-acts">' + (sure === k.ref
+        ? '<button type="button" class="link" data-bk-cancel="' + k.ref + '">' + T('bk.sure') + '</button><button type="button" class="link" data-bk-keep>' + T('bk.keep') + '</button>'
+        : '<a class="link" download="' + BK.key + '.ics" href="' + ics(k) + '">' + T('bk.cal') + '</a><button type="button" class="link" data-bk-change="' + k.ref + '">' + T('bk.change') + '</button><button type="button" class="link" data-bk-cancel="' + k.ref + '">' + T('bk.cancel') + '</button>') + '</div></div>';
+      const strip = () => { const t0 = iso(new Date()), t1 = iso(plus(today(), 1)); return '<div class="days">' + days().map((d) => { const v = iso(d); return opt('bk-day', v, S.day === v, '<small>' + (v === t0 ? T('bk.today') : v === t1 ? T('bk.tomorrow') : fmt(d, { weekday: LG() === 'ar' ? 'long' : 'short' })) + '</small><b>' + d.getDate() + '</b><small>' + fmt(d, { month: 'short' }) + '</small>', 'day'); }).join('') + '</div>'; };
+      const grid = () => {
+        const base = today(), m = month || (S.day ? fromIso(S.day) : firstDay()), first = new Date(m.getFullYear(), m.getMonth(), 1), last = new Date(m.getFullYear(), m.getMonth() + 1, 0), end = plus(base, BK.reach);
+        const wk = [0, 1, 2, 3, 4, 5, 6].map((i) => '<small>' + fmt(new Date(2026, 1, 1 + i), { weekday: LG() === 'ar' ? 'long' : 'short' }) + '</small>').join('');
+        let cells = '<i></i>'.repeat(first.getDay()); for (let i = 1; i <= last.getDate(); i++) { const d = new Date(m.getFullYear(), m.getMonth(), i), v = iso(d); cells += opt('bk-day', v, S.day === v, '<b>' + i + '</b>', 'cell', 'radio', !open(d)); }
+        const arrow = (dir, off) => '<button type="button" class="bk-x" data-bk-month="' + dir + '"' + (off ? ' disabled' : '') + ' aria-label="' + T(dir < 0 ? 'bk.prevM' : 'bk.nextM') + '"><svg class="icon-forward" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (dir < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg></button>';
+        return '<div class="cal"><div class="cal-top">' + arrow(-1, first <= base) + '<b>' + fmt(first, { month: 'long', year: 'numeric' }) + '</b>' + arrow(1, last >= end) + '</div><div class="cal-wk" aria-hidden="true">' + wk + '</div><div class="cal-grid">' + cells + '</div></div>';
+      };
+      function html() {
+        const st = STEPS[step - 1];
+        if (view === 'gone') return '<div class="bk-done">' + q('bk.gone') + '</div>';
+        if (view !== 'flow') return '<div class="bk-done">' + q(view === 'done' ? 'bk.doneT' : 'bk.mineT') + (view === 'done' ? [S] : load()).map(card).join('') + '<p class="hint bk-demo">' + T('bk.demo') + '</p></div>';
+        if (st.id === 'time') return '<fieldset aria-labelledby="bk-q">' + q(BK.dayKey ? BK.dayKey(S) : 'bk.qday') + (BK.calendar ? grid() : strip()) + '</fieldset><div id="bk-times"></div><p class="hint">' + (BK.timeNote ? BK.timeNote(S) : '') + T('bk.sample') + '</p>';
+        if (st.id !== 'you') return st.html(S, H);
+        return '<div class="bk-field"><label class="bk-q" id="bk-q" for="bk-name" tabindex="-1">' + T('bk.qname') + '</label><input id="bk-name" name="name" autocomplete="name" aria-describedby="bk-err" value="' + esc(S.name) + '"></div>' +
+          field('bk-phone', 'bk.phone', '<input id="bk-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="bk-err" placeholder="' + BK.phone.hint + '" value="' + esc(S.phone) + '">') +
+          field('bk-note', 'bk.note', '<textarea id="bk-note" name="note" rows="2" placeholder="' + esc(T('bk.notePh')) + '">' + esc(S.note) + '</textarea>') +
+          '<p class="bk-gh">' + T('bk.summary') + '</p>' + sum(true) + '<p class="hint bk-demo">' + T('bk.demo') + '</p>';
+      }
+      function times() { const h = $('#bk-times'); if (h) h.innerHTML = !S.day ? '' : '<fieldset aria-labelledby="bk-qt">' + q('bk.qtime', 'bk-qt') + '<div class="opts">' + slots(S.day).map((x) => opt('bk-time', String(x), S.time === String(x), timeText(x))).join('') + '</div></fieldset>'; }
+      function steps() { nav.hidden = view !== 'flow'; nav.innerHTML = STEPS.map((st, i) => { const n = i + 1; return '<li><button type="button" class="bk-step' + (n !== step && ok(n) && reach(n) ? ' is-done' : '') + '" data-bk-go="' + n + '"' + (n === step ? ' aria-current="step"' : '') + (reach(n) ? '' : ' disabled') + '>' + T(st.key) + '</button></li>'; }).join(''); }
+      function render() {
+        calUrls.splice(0).forEach((u) => URL.revokeObjectURL(u)); steps(); body.innerHTML = html(); times();
+        const flow = view === 'flow'; back.hidden = !flow || step === 1; next.hidden = !flow || step === LAST; final.hidden = !flow || step !== LAST; done.hidden = flow;
+      }
+      const focusQ = () => { body.scrollTop = 0; $('#bk-q')?.focus({ preventScroll: true }); };
+      const go = (n) => { if (n < 1 || n > LAST || !reach(n)) return; if (S.day && !okTime() && n >= AT) { S.time = null; if (!open(fromIso(S.day))) S.day = null; if (n > AT) n = AT; } step = n; err.textContent = ''; render(); focusQ(); };
+      function show(from) { opener = from; err.textContent = ''; sure = null; box.hidden = false; document.body.style.overflow = 'hidden'; render(); focusQ(); }
+      function close() { box.hidden = true; document.body.style.overflow = ''; if (opener && opener.offsetParent !== null) opener.focus({ preventScroll: true }); else [...document.querySelectorAll('[data-menu-open], .tools [data-book]')].find((x) => x.offsetParent !== null)?.focus({ preventScroll: true }); }
+      const fresh = () => { const old = S; S = blank(); S.name = old.name; S.phone = old.phone; };
+
+      document.addEventListener('click', (e) => {
+        const m = e.target.closest('[data-mybk]');
+        if (m) { view = 'mine'; show(m); return; }
+        const b = e.target.closest('[data-book]');
+        if (!b || box.contains(b)) return;
+        if (view !== 'flow' || S.ref) fresh();
+        view = 'flow'; BK.enter(S, b); step = firstOpen(); show(b);
+      });
+      box.addEventListener('change', (e) => {
+        const t = e.target;
+        if (t.name === 'bk-day') { S.day = t.value; if (S.time && !slots(S.day).includes(+S.time)) S.time = null; times(); $('#bk-times').scrollIntoView({ block: 'nearest' }); }
+        else if (t.name === 'bk-time') S.time = t.value;
+        else if (STEPS[step - 1].change && STEPS[step - 1].change(t, S, box)) { const top = body.scrollTop, id = t.name + t.value; render(); body.scrollTop = top; [...box.querySelectorAll('input, select')].find((x) => x.name + x.value === id)?.focus({ preventScroll: true }); }
+        err.textContent = ''; steps();
+      });
+      box.addEventListener('input', (e) => { const k = { 'bk-name': 'name', 'bk-phone': 'phone', 'bk-note': 'note' }[e.target.id]; if (k) { S[k] = e.target.value; err.textContent = ''; e.target.removeAttribute('aria-invalid'); } });
+      const why = (n) => { const st = STEPS[n - 1]; return T(st.id === 'time' ? (S.day ? 'bk.errTime' : 'bk.errDay') : st.err(S)); };
+      box.addEventListener('click', (e) => {
+        const at = (s) => e.target.closest(s), g = at('[data-bk-go]');
+        if (g) { if (!g.disabled) go(+g.dataset.bkGo); return; }
+        if (at('[data-bk-close]')) return close();
+        if (at('[data-bk-back]')) return go(step - 1);
+        const mo = at('[data-bk-month]');
+        if (mo) { const m = month || (S.day ? fromIso(S.day) : firstDay()); month = new Date(m.getFullYear(), m.getMonth() + +mo.dataset.bkMonth, 1); render(); $('[data-bk-month="' + mo.dataset.bkMonth + '"]').focus(); return; }
+        const ch = at('[data-bk-change]'), cx = at('[data-bk-cancel]');
+        if (ch) { S = Object.assign(blank(), load().find((x) => x.ref === ch.dataset.bkChange) || S); if (!okTime()) S.day = S.time = null; view = 'flow'; return go(AT); }
+        if (at('[data-bk-keep]')) { sure = null; err.textContent = ''; return render(); }
+        if (cx) {
+          const ref = cx.dataset.bkCancel;
+          if (sure !== ref) { sure = ref; render(); $('[data-bk-cancel="' + ref + '"]').focus(); return; }
+          store(load().filter((x) => x.ref !== ref)); fresh(); sure = null; err.textContent = ''; view = view === 'mine' && load().length ? 'mine' : 'gone'; render(); focusQ(); return;
+        }
+        if (at('[data-bk-next]')) { if (!ok(step)) { err.textContent = why(step); return; } return go(step + 1); }
+        if (at('[data-bk-final]')) {
+          if (!reach(LAST)) { const n = firstOpen(); go(n); err.textContent = why(n); return; }
+          if (!ok(LAST)) { const noName = S.name.trim().length < 2; err.textContent = T(noName ? 'bk.errName' : 'bk.errPhone'); const bad = $(noName ? '#bk-name' : '#bk-phone'); bad.setAttribute('aria-invalid', 'true'); bad.focus(); return; }
+          S.ref = S.ref || BK.prefix + '-' + Math.random().toString(36).slice(2, 6).toUpperCase().padEnd(4, '7');
+          const old = load().some((x) => x.ref === S.ref); store(load().filter((x) => x.ref !== S.ref).concat(Object.assign({}, S))); if (!old) BK.saved(); view = 'done'; sure = null; render(); focusQ();
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (box.hidden) return;
+        if (e.key === 'Escape') return close();
+        if (e.key !== 'Tab') return;
+        const f = [...panel.querySelectorAll('button, a[href], input, textarea, select')].filter((x) => !x.disabled && x.offsetParent !== null), a = f[0], z = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+      });
+      document.addEventListener('langchange', () => { if (!box.hidden) render(); });
+      mine();
+    })();
+
+    /* ---------- MENU AND PHONE BAR ---------- */
+    (function () {
+      const menu = document.getElementById('menu'), open = document.querySelector('[data-menu-open]');
+      const set = (on) => { menu.hidden = !on; open.setAttribute('aria-expanded', on); document.body.style.overflow = on ? 'hidden' : ''; if (on) menu.querySelector('[data-menu-close]').focus(); };
+      open.addEventListener('click', () => set(true));
+      menu.addEventListener('click', (e) => { if (e.target.closest('a, [data-menu-close], [data-book]')) { set(false); if (e.target.closest('[data-menu-close]')) open.focus(); } }, true);
+      document.addEventListener('keydown', (e) => {
+        if (menu.hidden) return;
+        if (e.key === 'Escape') { set(false); open.focus(); }
+        if (e.key === 'Tab') { const f = [...menu.querySelectorAll('button, a')], a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); } }
+      });
+      const bar = document.querySelector('[data-phonebar]'), cta = document.querySelector('.hero .cta');
+      const sync = () => { const on = cta.getBoundingClientRect().bottom < 60; bar.classList.toggle('on', on); document.body.classList.toggle('bar-on', on && innerWidth < 900); };
+      addEventListener('scroll', sync, { passive: true }); addEventListener('resize', sync); sync();
+    })();
+
+    /* ---------- ENGINE (keep) ---------- */
+    (function () {
+      const root = document.documentElement;
+      const LANGS = Object.keys(I18N);
+      const DEFAULT = root.dataset.defaultLang || LANGS[0];
+      const RTL = ['ar', 'fa', 'he', 'ur'];
+      const missing = new Set();
+
+      // Fail loudly during the build if a key exists in one language but not the other.
+      LANGS.forEach((a) => LANGS.forEach((b) => Object.keys(I18N[a]).forEach((k) => { if (!(k in I18N[b])) missing.add(b + ':' + k); })));
+      if (missing.size) console.error('[i18n] keys missing in one language:', [...missing]);
+
+      const t = (lang, key) => {
+        const v = I18N[lang] && I18N[lang][key];
+        if (v == null) { console.error('[i18n] missing', lang, key); return null; }
+        return v;
+      };
+      const pick = () => {
+        const q = new URLSearchParams(location.search).get('lang');
+        if (LANGS.includes(q)) return q;
+        try { const s = localStorage.getItem('lang'); if (LANGS.includes(s)) return s; } catch (e) {}
+        return DEFAULT;
+      };
+      const apply = (lang) => {
+        root.lang = lang;
+        root.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
+        document.querySelectorAll('[data-i18n]').forEach((el) => { const v = t(lang, el.dataset.i18n); if (v != null) el.textContent = v; });
+        document.querySelectorAll('[data-i18n-html]').forEach((el) => { const v = t(lang, el.dataset.i18nHtml); if (v != null) el.innerHTML = v; });
+        document.querySelectorAll('[data-i18n-attr]').forEach((el) => {
+          el.dataset.i18nAttr.split(';').forEach((pair) => {
+            const [attr, key] = pair.split(':').map((s) => s && s.trim());
+            if (!attr || !key) return;
+            const v = t(lang, key);
+            if (v != null) el.setAttribute(attr, v);
+          });
+        });
+        // WhatsApp links carry a prefilled message in the visitor's language: <a data-wa="wa.key">
+        document.querySelectorAll('[data-wa]').forEach((a) => {
+          const msg = t(lang, a.dataset.wa);
+          a.href = 'https://wa.me/' + WHATSAPP + (msg ? '?text=' + encodeURIComponent(msg) : '');
+        });
+        // The switch always shows the OTHER language, written in that language.
+        const other = LANGS.find((l) => l !== lang) || lang;
+        document.querySelectorAll('[data-lang-toggle]').forEach((b) => {
+          b.textContent = other === 'ar' ? 'عربي' : 'English';
+          b.lang = other;
+          b.setAttribute('aria-label', other === 'ar' ? 'التحويل إلى العربية' : 'Switch to English');
+        });
+        try { localStorage.setItem('lang', lang); } catch (e) {}
+        try { const url = new URL(location.href); url.searchParams.set('lang', lang); history.replaceState(null, '', url); } catch (e) {}
+        document.dispatchEvent(new CustomEvent('langchange', { detail: { lang } }));
+      };
+      document.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-lang-toggle]');
+        if (b) apply(b.lang || (root.lang === 'ar' ? 'en' : 'ar'));
+      });
+      apply(pick());
+
+      /* In-page links scroll by script, so they work everywhere: on the live site, in file and data: previews and in embedded views.
+         Our own short glide (at most 0.7 s) instead of the browser's smooth scroll, which can wait or take 2 s on long pages.
+         It re-measures the target every frame (images loading above it cannot make it miss), stops if the visitor scrolls,
+         and a timer guarantees the landing even where animation frames are paused. Links in the phone menu jump at once. */
+      let glideFrame = 0, glideTimer = 0;
+      const glideTo = (getY, instant) => {
+        cancelAnimationFrame(glideFrame); clearTimeout(glideTimer);
+        const start = scrollY, dist = Math.abs(getY() - start);
+        if (instant || dist < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) { scrollTo(0, getY()); return; }
+        const dur = Math.min(700, 280 + dist * 0.06), t0 = performance.now();
+        const stop = () => { cancelAnimationFrame(glideFrame); clearTimeout(glideTimer); removeEventListener('wheel', stop); removeEventListener('touchstart', stop); };
+        addEventListener('wheel', stop, { passive: true });
+        addEventListener('touchstart', stop, { passive: true });
+        const frame = (now) => {
+          const t = Math.min(1, (now - t0) / dur);
+          scrollTo(0, start + (getY() - start) * (1 - Math.pow(1 - t, 3)));
+          if (t < 1) glideFrame = requestAnimationFrame(frame); else stop();
+        };
+        glideFrame = requestAnimationFrame(frame);
+        glideTimer = setTimeout(() => { stop(); scrollTo(0, getY()); }, dur + 150);
+      };
+      document.addEventListener('click', (e) => {
+        if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        const a = e.target.closest('a[href^="#"]');
+        if (!a) return;
+        const id = decodeURIComponent(a.getAttribute('href').slice(1));
+        const target = id && document.getElementById(id);
+        if (!target) return;
+        e.preventDefault();
+        const head = document.querySelector('.site-header, header');
+        const targetY = () => {
+          const offset = head && getComputedStyle(head).position === 'sticky' ? head.getBoundingClientRect().height + 12 : 12;
+          const max = document.documentElement.scrollHeight - innerHeight;
+          return Math.min(max, Math.max(0, target.getBoundingClientRect().top + scrollY - offset));
+        };
+        glideTo(targetY, !!a.closest('#menu, [data-menu], [role="dialog"]'));
+        try { history.pushState(null, '', '#' + id); } catch (err) {}
+        if (!target.matches('a, button, input, select, textarea, [tabindex]')) target.setAttribute('tabindex', '-1');
+        target.focus({ preventScroll: true });
+      });
+
+      document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+      const note = document.querySelector('[data-concept-banner]');
+      try { if (note && sessionStorage.getItem('conceptDismissed')) note.hidden = true; } catch (e) {}
+      document.querySelector('[data-concept-dismiss]')?.addEventListener('click', () => {
+        note.hidden = true;
+        try { sessionStorage.setItem('conceptDismissed', '1'); } catch (e) {}
+      });
+
+      // Safe reveal: IntersectionObserver, plus a scroll check so nothing stays hidden after fast scrolls,
+      // anchor jumps, or elements added later by script (the sweep re-queries every time).
+      const show = (el) => el.classList.add('is-in');
+      const pending = () => document.querySelectorAll('.reveal:not(.is-in)');
+      if (!('IntersectionObserver' in window)) { pending().forEach(show); return; }
+      const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } }),
+        { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+      pending().forEach((el) => io.observe(el));
+      let ticking = false;
+      const sweep = () => { ticking = false; pending().forEach((el) => { if (el.getBoundingClientRect().top < innerHeight) show(el); }); };
+      addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(sweep); } }, { passive: true });
+      addEventListener('hashchange', sweep);
+      addEventListener('load', sweep);
+    })();
+  </script>
+</body>
+</html>

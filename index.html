@@ -211,6 +211,7 @@
     .tools-row { margin-block-end: 26px; } #umlist { margin-block-start: 14px; }
 
     .fld input { min-height: 50px; border: 1px solid var(--soft); border-radius: var(--r-sm); background: var(--card); padding: 8px 12px; font-size: 16px; font-weight: 400; } .hint.bad { color: var(--error); font-weight: 700; }
+    .menu .lang { display: none; } @media (max-width: 899px) { .site-header:has([data-mybk]:not([hidden])) .lang { display: none; } .site-header:has([data-mybk]:not([hidden])) ~ .menu .lang { display: inline-flex; align-self: flex-start; } }
   </style>
 </head>
 <body>
@@ -231,6 +232,7 @@
   <div class="menu" id="menu" role="dialog" aria-modal="true" data-i18n-attr="aria-label:a11y.menu" aria-label="القائمة" hidden>
     <div class="menu-top"><a class="logo" href="#main" lang="en">BELLA</a><button type="button" class="burger" data-menu-close data-i18n-attr="aria-label:bk.close" aria-label="إغلاق"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
     <a href="#shop" data-i18n="nav.shop"></a><a href="#umrah" data-i18n="nav.umrah"></a><a href="#visit" data-i18n="nav.visit"></a>
+    <button type="button" class="lang" data-lang-toggle>English</button>
     <button type="button" class="btn btn-primary" data-bag></button>
   </div>
   <main id="main">
